@@ -1,0 +1,130 @@
+{
+  "case_id": "TEST-009",
+  "specialty": "Infectious Diseases",
+  "difficulty": "intermediate",
+  "generated": true,
+  "generated_note": "AI-generated educational scenario for app testing only. Not a real patient case.",
+  "source": {
+    "display_at_start": { "venue_name": "Test Case Library", "program": "Internal Medicine" },
+    "reveal_at_end": { "title": "AI-generated test scenario", "license": "N/A — synthetic content for testing", "attribution_text": "Synthetic educational case created for application testing. Not derived from a real patient." }
+  },
+  "patient": { "age": 66, "sex": "female" },
+  "stages": [
+    {
+      "stage": 1, "type": "presentation_and_differential", "selection_limit": 3,
+      "documented_facts": {
+        "chief_complaint": { "value": "3 days of fever, productive cough, and dyspnea", "provenance": "synthetic" },
+        "vitals": { "HR": 112, "BP": "104/62", "RR": 28, "T": "38.9C", "SpO2_RA": "90%" },
+        "brief_exam": { "lungs": "dullness and crackles at right base, egophony" }
+      },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 3 most likely diagnostic categories.",
+        "options": [
+          { "id": "A", "text": "Lobar pneumonia", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "Sepsis syndrome", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "Pleural effusion", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Pulmonary embolus", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "E", "text": "Decompensated HF", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "F", "text": "COPD exacerbation", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "G", "text": "Tuberculosis", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "H", "text": "Lung malignancy", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "I", "text": "Pneumothorax", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "J", "text": "Coronary syndrome", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "K", "text": "Bronchiectasis", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "L", "text": "Pneumonitis", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Lung abscess", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "N", "text": "Lobar atelectasis", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "O", "text": "Anaphylaxis", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "initial_management", "substage": "2a", "selection_limit": 4,
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Before laboratory results are available, select up to 4 appropriate initial management actions.",
+        "options": [
+          { "id": "A", "text": "Oxygen to target saturation", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "B", "text": "Blood cultures first", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "C", "text": "Antibiotics within 1 hour", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "D", "text": "IV fluids if hypotensive", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "Telemetry monitoring", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "F", "text": "Urinary catheter for output", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "Diuretics if euvolemic", "tier": "harmful", "score": -10, "correct": false },
+          { "id": "H", "text": "Delay antibiotics for scan", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "I", "text": "NSAIDs for the fever", "tier": "harmful", "score": -10, "correct": false },
+          { "id": "J", "text": "Beta-blocker for tachycardia", "tier": "harmful", "score": -10, "correct": false },
+          { "id": "K", "text": "Empirical antifungals", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "L", "text": "Oral rehydration only", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Chest physiotherapy", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "N", "text": "Stress-dose steroids", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "O", "text": "Immediate intubation for all", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "investigation_selection", "substage": "2b", "selection_limit": 5, "visibility": "shared",
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 5 investigations to order.",
+        "options": [
+          { "id": "A", "text": "Chest X-ray", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "CBC with diff", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "Serum lactate", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Blood cultures", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "Renal profile", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "F", "text": "Blood gases", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "Sputum culture", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "H", "text": "Electrolytes", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "I", "text": "CT chest scan", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "J", "text": "D-dimer assay", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "K", "text": "Serum troponin", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "L", "text": "Lumbar puncture", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "M", "text": "Thyroid studies", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "N", "text": "Abdominal US", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "O", "text": "Urinalysis", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      },
+      "shared_results": {
+        "provenance": "synthetic",
+        "labs": { "WBC": "16", "lactate": "2.8", "creatinine": "1.3", "ABG": "mild hypoxemia" },
+        "imaging": { "CXR": "right lower lobe consolidation" }
+      }
+    },
+    {
+      "stage": 3, "type": "final_diagnosis_and_definitive_management", "selection_limit": 1,
+      "documented_facts": { "post_stabilization": { "value": "After antibiotics and oxygen, BP 118/70, SpO2 94% on 2L; still febrile at 4 hours.", "provenance": "synthetic" } },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select the single best combined diagnosis and definitive management plan.",
+        "options": [
+          { "id": "A", "text": "CAP with sepsis — antibiotics", "score": 20, "correct": true, "classification": "correct" },
+          { "id": "B", "text": "Pneumonia — antibiotics", "score": 2, "correct": false, "classification": "near_miss" },
+          { "id": "C", "text": "Pulmonary embolism — anticoagulation", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "D", "text": "Heart failure — diuretics", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "E", "text": "COPD exacerbation — bronchodilators", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "F", "text": "Tuberculosis — anti-TB therapy", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "G", "text": "Lung cancer — oncology referral", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "H", "text": "Pneumothorax — chest tube", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "I", "text": "Acute coronary syndrome — PCI", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "J", "text": "Bronchiectasis — airway clearance", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "K", "text": "Pneumonitis — steroids", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "L", "text": "Lung abscess — drainage", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "M", "text": "Atelectasis — incentive spirometry", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "N", "text": "Anaphylaxis — epinephrine", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "O", "text": "Pleural effusion — thoracentesis", "score": 0, "correct": false, "classification": "wrong" }
+        ]
+      }
+    }
+  ],
+  "final_diagnosis": { "value": "Community-acquired pneumonia with sepsis", "provenance": "synthetic" },
+  "clinical_explanation": {
+    "provenance": "editorial",
+    "value": "Three days of fever, productive cough and dyspnea with dullness, crackles and egophony at the right base is community-acquired pneumonia, and hypotension with tachycardia, a lactate of 2.8 and a right lower lobe consolidation on chest film make it pneumonia with sepsis. Treatment is prompt appropriate antibiotics within an hour of recognition, cultures drawn first, oxygen to target saturation and fluid resuscitation for hypotension, with the pleural effusion assessed if it is large or persists. Pulmonary embolism would not cause focal consolidation with egophony, heart failure would give bilateral crackles and an elevated BNP rather than fever and lobar consolidation, and tuberculosis is typically indolent and apical. Delaying antibiotics for imaging or treating with diuretics in a hypovolemic septic patient would be harmful."
+  },
+  "scoring_rubric": { "diagnosis_scoring": "graded", "diagnosis_weights": { "correct": 20, "near_miss": 2, "wrong": 0 }, "low_value_penalty_threshold": 2, "low_value_penalty_per_excess": -1, "harmful_always_negative": true },
+  "validation": { "option_length_parity": true, "correct_not_longest": true, "stage_progression_rule": "each stage must introduce at least one documented_fact or reveal not present in any earlier stage" }
+}

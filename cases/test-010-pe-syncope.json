@@ -1,0 +1,130 @@
+{
+  "case_id": "TEST-010",
+  "specialty": "Pulmonology",
+  "difficulty": "intermediate",
+  "generated": true,
+  "generated_note": "AI-generated educational scenario for app testing only. Not a real patient case.",
+  "source": {
+    "display_at_start": { "venue_name": "Test Case Library", "program": "Internal Medicine" },
+    "reveal_at_end": { "title": "AI-generated test scenario", "license": "N/A — synthetic content for testing", "attribution_text": "Synthetic educational case created for application testing. Not derived from a real patient." }
+  },
+  "patient": { "age": 40, "sex": "female" },
+  "stages": [
+    {
+      "stage": 1, "type": "presentation_and_differential", "selection_limit": 3,
+      "documented_facts": {
+        "chief_complaint": { "value": "Sudden collapse while walking, now alert", "provenance": "synthetic" },
+        "vitals": { "HR": 118, "BP": "98/66", "RR": 24, "SpO2_RA": "93%" },
+        "brief_exam": { "general": "anxious, tachycardic", "lungs": "clear", "extremities": "right calf tenderness" }
+      },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 3 most likely diagnostic categories.",
+        "options": [
+          { "id": "A", "text": "Pulmonary embolus", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "Syncope, collapse", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "Rhythm disorder", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Vasovagal syncope", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "E", "text": "Seizure activity", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "F", "text": "Cardiac ischemia", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "G", "text": "Aortic dissection", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "H", "text": "Acute hypoglycemia", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "I", "text": "Cerebral stroke", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "J", "text": "Orthostatic fall", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "K", "text": "Severe anemia", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "L", "text": "Anxiety attack", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Volume depletion", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "N", "text": "Pneumothorax", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "O", "text": "Anaphylactic shock", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "initial_management", "substage": "2a", "selection_limit": 4,
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Before laboratory results are available, select up to 4 appropriate initial management actions.",
+        "options": [
+          { "id": "A", "text": "Urgent 12-lead ECG", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "B", "text": "Oxygen if hypoxic", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "C", "text": "IV access and telemetry", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Anticoagulate if high risk", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "Bilateral leg ultrasound", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "F", "text": "Urinary catheter for output", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "Immediate diuretics", "tier": "harmful", "score": -10, "correct": false },
+          { "id": "H", "text": "Beta-blocker for heart rate", "tier": "harmful", "score": -10, "correct": false },
+          { "id": "I", "text": "Early discharge home", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "J", "text": "Empirical antibiotics", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "K", "text": "Oral rehydration only", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "L", "text": "Chest tube placement", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Pericardiocentesis", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "N", "text": "Stress-dose steroids", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "O", "text": "Immediate cardioversion", "tier": "low_value", "score": -5, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "investigation_selection", "substage": "2b", "selection_limit": 5, "visibility": "shared",
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 5 investigations to order.",
+        "options": [
+          { "id": "A", "text": "D-dimer assay", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "12-lead ECG", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "Serum troponin", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "CT angiogram", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "Blood gases", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "F", "text": "Chest X-ray", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "CBC with diff", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "H", "text": "Renal profile", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "I", "text": "Blood cultures", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "J", "text": "Abdominal US", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "K", "text": "Lumbar puncture", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "L", "text": "Thyroid studies", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "M", "text": "Urinalysis", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "N", "text": "Serum lipase", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "O", "text": "EEG study", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      },
+      "shared_results": {
+        "provenance": "synthetic",
+        "labs": { "D-dimer": "4.2", "troponin": "mildly elevated", "ABG": "mild hypoxemia" },
+        "imaging": { "ECG": "sinus tachycardia", "CXR": "normal", "CTPA": "bilateral pulmonary emboli" }
+      }
+    },
+    {
+      "stage": 3, "type": "final_diagnosis_and_definitive_management", "selection_limit": 1,
+      "documented_facts": { "post_stabilization": { "value": "Patient remains tachycardic but normotensive; RV strain on echo, troponin mildly elevated.", "provenance": "synthetic" } },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select the single best combined diagnosis and definitive management plan.",
+        "options": [
+          { "id": "A", "text": "Submassive PE — anticoagulation", "score": 20, "correct": true, "classification": "correct" },
+          { "id": "B", "text": "PE — anticoagulation", "score": 2, "correct": false, "classification": "near_miss" },
+          { "id": "C", "text": "Vasovagal syncope — reassurance", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "D", "text": "Myocardial infarction — PCI", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "E", "text": "Cardiac arrhythmia — drugs", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "F", "text": "Seizure — antiepileptics", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "G", "text": "Aortic dissection — surgery", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "H", "text": "Hypoglycemia — IV dextrose", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "I", "text": "Stroke — thrombolysis", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "J", "text": "Orthostatic hypotension, fluids", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "K", "text": "Anemia — transfusion", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "L", "text": "Anxiety attack — benzodiazepines", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "M", "text": "Dehydration — oral rehydration", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "N", "text": "Pneumothorax — chest tube", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "O", "text": "Anaphylaxis — epinephrine", "score": 0, "correct": false, "classification": "wrong" }
+        ]
+      }
+    }
+  ],
+  "final_diagnosis": { "value": "Intermediate-risk pulmonary embolism presenting with syncope", "provenance": "synthetic" },
+  "clinical_explanation": {
+    "provenance": "editorial",
+    "value": "Sudden collapse in a tachycardic, mildly hypoxic young woman with unilateral calf tenderness makes pulmonary embolism the leading cause of syncope, and a D-dimer of 4.2 with bilateral emboli on CT pulmonary angiography confirms it. A mildly elevated troponin with right ventricular strain on echocardiography and preserved blood pressure places her in the intermediate-risk group, where therapeutic anticoagulation with monitored observation is the definitive plan and thrombolysis is reserved for hemodynamic instability. Vasovagal syncope does not cause tachycardia, hypoxia and calf tenderness, arrhythmia is excluded by sinus tachycardia without a dysrhythmia, and seizure, stroke, hypoglycemia and dissection lack the supporting findings. Treating with diuretics or a beta-blocker, or discharging her, would be harmful."
+  },
+  "scoring_rubric": { "diagnosis_scoring": "graded", "diagnosis_weights": { "correct": 20, "near_miss": 2, "wrong": 0 }, "low_value_penalty_threshold": 2, "low_value_penalty_per_excess": -1, "harmful_always_negative": true },
+  "validation": { "option_length_parity": true, "correct_not_longest": true, "stage_progression_rule": "each stage must introduce at least one documented_fact or reveal not present in any earlier stage" }
+}

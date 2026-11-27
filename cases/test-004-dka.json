@@ -1,0 +1,129 @@
+{
+  "case_id": "TEST-004",
+  "specialty": "Endocrinology",
+  "difficulty": "intermediate",
+  "generated": true,
+  "generated_note": "AI-generated educational scenario for app testing only. Not a real patient case.",
+  "source": {
+    "display_at_start": { "venue_name": "Test Case Library", "program": "Internal Medicine" },
+    "reveal_at_end": { "title": "AI-generated test scenario", "license": "N/A — synthetic content for testing", "attribution_text": "Synthetic educational case created for application testing. Not derived from a real patient." }
+  },
+  "patient": { "age": 24, "sex": "female" },
+  "stages": [
+    {
+      "stage": 1, "type": "presentation_and_differential", "selection_limit": 3,
+      "documented_facts": {
+        "chief_complaint": { "value": "2 days of vomiting, abdominal pain, and polyuria", "provenance": "synthetic" },
+        "vitals": { "HR": 122, "BP": "102/64", "RR": 28, "T": "37.2C" },
+        "brief_exam": { "general": "dry mucous membranes, Kussmaul respirations, fruity breath", "abdomen": "diffuse tenderness, no rebound" }
+      },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 3 most likely diagnostic categories.",
+        "options": [
+          { "id": "A", "text": "Diabetic ketoacidosis", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "Sepsis syndrome", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "Acute abdomen", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Acute appendicitis", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "E", "text": "Acute pancreatitis", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "F", "text": "Gastroenteritis", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "G", "text": "Bowel obstruction", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "H", "text": "Ectopic pregnancy", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "I", "text": "Urinary tract infection", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "J", "text": "Myocardial infarction", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "K", "text": "Pulmonary embolism", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "L", "text": "Adrenal crisis", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Hyperthyroidism", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "N", "text": "Metformin toxicity", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "O", "text": "Alcohol intoxication", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "initial_management", "substage": "2a", "selection_limit": 4,
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Before laboratory results are available, select up to 4 appropriate initial management actions.",
+        "options": [
+          { "id": "A", "text": "IV crystalloid resuscitation", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "B", "text": "IV insulin infusion after fluids", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "C", "text": "Potassium replacement if low", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Hourly glucose, potassium checks", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "Urinary catheter for output", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "F", "text": "Nasogastric tube for vomiting", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "Insulin bolus before any fluids", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "H", "text": "Routine bicarbonate administration", "tier": "harmful", "score": -10, "correct": false },
+          { "id": "I", "text": "Oral fluids alone, no IV", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "J", "text": "Beta-blocker for tachycardia", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "K", "text": "Antibiotics without cultures", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "L", "text": "Immediate CT abdomen", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Stress-dose steroids", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "N", "text": "Antiemetics only and observe", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "O", "text": "Emergent hemodialysis", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "investigation_selection", "substage": "2b", "selection_limit": 5, "visibility": "shared",
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 5 investigations to order.",
+        "options": [
+          { "id": "A", "text": "Blood gas panel", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "Electrolytes", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "Plasma glucose", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Serum ketones", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "Renal function", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "F", "text": "CBC with diff", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "Urine dipstick", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "H", "text": "Chest X-ray", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "I", "text": "CT abdomen", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "J", "text": "Serum troponin", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "K", "text": "Blood cultures", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "L", "text": "D-dimer assay", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Lumbar puncture", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "N", "text": "Thyroid studies", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "O", "text": "Abdominal sonogram", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      },
+      "shared_results": {
+        "provenance": "synthetic",
+        "labs": { "glucose": "480", "pH": "7.12", "HCO3": "9", "anion_gap": "28", "potassium": "5.1", "ketones": "positive", "WBC": "14" }
+      }
+    },
+    {
+      "stage": 3, "type": "final_diagnosis_and_definitive_management", "selection_limit": 1,
+      "documented_facts": { "post_stabilization": { "value": "After 4 hours of fluids and insulin infusion, glucose 260, pH 7.28, potassium 4.2; patient still nauseated.", "provenance": "synthetic" } },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select the single best combined diagnosis and definitive management plan.",
+        "options": [
+          { "id": "A", "text": "Diabetic ketoacidosis — fluids and insulin", "score": 20, "correct": true, "classification": "correct" },
+          { "id": "B", "text": "Hyperglycemic crisis — insulin and fluids", "score": 2, "correct": false, "classification": "near_miss" },
+          { "id": "C", "text": "Sepsis with lactic acidosis — antibiotics", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "D", "text": "Acute pancreatitis — fluids and analgesia", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "E", "text": "Acute appendicitis — appendectomy", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "F", "text": "Gastroenteritis — oral rehydration", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "G", "text": "Bowel obstruction — nasogastric decompression", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "H", "text": "Ectopic pregnancy — surgery", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "I", "text": "Urinary tract infection — antibiotics", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "J", "text": "Myocardial infarction — PCI", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "K", "text": "Pulmonary embolism — anticoagulation", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "L", "text": "Adrenal crisis — steroids and fluids", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "M", "text": "Hyperthyroidism — beta-blocker and methimazole", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "N", "text": "Metformin lactic acidosis — dialysis", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "O", "text": "Alcohol intoxication — supportive care", "score": 0, "correct": false, "classification": "wrong" }
+        ]
+      }
+    }
+  ],
+  "final_diagnosis": { "value": "Diabetic ketoacidosis in a patient with new-onset type 1 diabetes", "provenance": "synthetic" },
+  "clinical_explanation": {
+    "provenance": "editorial",
+    "value": "Vomiting, polyuria, abdominal pain with Kussmaul respirations and fruity breath in a young patient point to ketoacidosis, and the results confirm it: glucose 480, pH 7.12, bicarbonate 9, anion gap 28 and positive ketones with a raised white count that commonly accompanies DKA rather than proving infection. Treatment is volume first, then an insulin infusion with potassium repletion and hourly glucose and potassium checks, because insulin shifts potassium intracellularly and total body potassium is already depleted despite a normal or high serum value. Sepsis and an acute surgical abdomen are the main distractors, but the wide-gap acidosis with ketonemia and rapid improvement on fluids and insulin excludes them; routine bicarbonate is not indicated at this pH and an insulin bolus before fluids risks cardiovascular collapse."
+  },
+  "scoring_rubric": { "diagnosis_scoring": "graded", "diagnosis_weights": { "correct": 20, "near_miss": 2, "wrong": 0 }, "low_value_penalty_threshold": 2, "low_value_penalty_per_excess": -1, "harmful_always_negative": true },
+  "validation": { "option_length_parity": true, "correct_not_longest": true, "stage_progression_rule": "each stage must introduce at least one documented_fact or reveal not present in any earlier stage" }
+}

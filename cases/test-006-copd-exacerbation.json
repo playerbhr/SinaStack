@@ -1,0 +1,130 @@
+{
+  "case_id": "TEST-006",
+  "specialty": "Pulmonology",
+  "difficulty": "intermediate",
+  "generated": true,
+  "generated_note": "AI-generated educational scenario for app testing only. Not a real patient case.",
+  "source": {
+    "display_at_start": { "venue_name": "Test Case Library", "program": "Internal Medicine" },
+    "reveal_at_end": { "title": "AI-generated test scenario", "license": "N/A — synthetic content for testing", "attribution_text": "Synthetic educational case created for application testing. Not derived from a real patient." }
+  },
+  "patient": { "age": 70, "sex": "female" },
+  "stages": [
+    {
+      "stage": 1, "type": "presentation_and_differential", "selection_limit": 3,
+      "documented_facts": {
+        "chief_complaint": { "value": "3 days of worsening dyspnea and productive cough", "provenance": "synthetic" },
+        "vitals": { "HR": 108, "BP": "138/80", "RR": 26, "T": "37.8C", "SpO2_RA": "86%" },
+        "brief_exam": { "general": "barrel chest, use of accessory muscles, prolonged expiration", "lungs": "diffuse wheeze" }
+      },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 3 most likely diagnostic categories.",
+        "options": [
+          { "id": "A", "text": "COPD exacerbation", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "Lobar pneumonia", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "Pulmonary embolus", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Heart failure", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "E", "text": "Acute asthma attack", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "F", "text": "Pneumothorax", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "G", "text": "Coronary syndrome", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "H", "text": "Pleural effusion", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "I", "text": "Lung malignancy", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "J", "text": "Anaphylaxis", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "K", "text": "Foreign body", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "L", "text": "Bronchiectasis", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "M", "text": "Tuberculosis", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "N", "text": "Vocal cord spasm", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "O", "text": "Severe anemia", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "initial_management", "substage": "2a", "selection_limit": 4,
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Before laboratory results are available, select up to 4 appropriate initial management actions.",
+        "options": [
+          { "id": "A", "text": "Oxygen to target 88-92%", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "B", "text": "Nebulized bronchodilators", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "C", "text": "Systemic corticosteroids", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Non-invasive ventilation", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "Antibiotics if infected", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "F", "text": "Telemetry monitoring", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "High-flow oxygen, no target", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "H", "text": "Sedation for agitation", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "I", "text": "Beta-blocker bolus", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "J", "text": "IV fluids in euvolemia", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "K", "text": "Diuretics without overload", "tier": "harmful", "score": -10, "correct": false },
+          { "id": "L", "text": "Chest tube placement", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Anticoagulation for PE", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "N", "text": "Pericardiocentesis", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "O", "text": "Intubation for all patients", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "investigation_selection", "substage": "2b", "selection_limit": 5, "visibility": "shared",
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 5 investigations to order.",
+        "options": [
+          { "id": "A", "text": "Blood gases", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "Chest X-ray", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "CBC with diff", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "12-lead ECG", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "BNP, serum", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "F", "text": "Sputum culture", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "Electrolytes", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "H", "text": "Blood cultures", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "I", "text": "D-dimer assay", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "J", "text": "CT chest scan", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "K", "text": "Serum troponin", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "L", "text": "Lumbar puncture", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "M", "text": "Thyroid studies", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "N", "text": "Abdominal US", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "O", "text": "Urinalysis", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      },
+      "shared_results": {
+        "provenance": "synthetic",
+        "labs": { "ABG": "pH 7.28, pCO2 62, pO2 55", "WBC": "11", "BNP": "180" },
+        "imaging": { "CXR": "hyperinflation, no infiltrate" }
+      }
+    },
+    {
+      "stage": 3, "type": "final_diagnosis_and_definitive_management", "selection_limit": 1,
+      "documented_facts": { "post_stabilization": { "value": "Patient improves on NIV; pH 7.35, pCO2 50 after 2 hours.", "provenance": "synthetic" } },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select the single best combined diagnosis and definitive management plan.",
+        "options": [
+          { "id": "A", "text": "COPD exacerbation — bronchodilators, NIV", "score": 20, "correct": true, "classification": "correct" },
+          { "id": "B", "text": "COPD exacerbation — bronchodilators", "score": 2, "correct": false, "classification": "near_miss" },
+          { "id": "C", "text": "Pneumonia with sepsis — antibiotics", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "D", "text": "Pulmonary embolism — anticoagulation", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "E", "text": "Heart failure — diuretics", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "F", "text": "Asthma exacerbation — bronchodilators", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "G", "text": "Pneumothorax — chest tube", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "H", "text": "Acute coronary syndrome — PCI", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "I", "text": "Pleural effusion — thoracentesis", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "J", "text": "Lung cancer — oncology referral", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "K", "text": "Anaphylaxis — epinephrine", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "L", "text": "Foreign body aspiration — bronchoscopy", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "M", "text": "Bronchiectasis — airway clearance, physio", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "N", "text": "Tuberculosis — anti-TB therapy", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "O", "text": "Vocal cord dysfunction — speech therapy", "score": 0, "correct": false, "classification": "wrong" }
+        ]
+      }
+    }
+  ],
+  "final_diagnosis": { "value": "Acute COPD exacerbation with hypercapnic respiratory failure", "provenance": "synthetic" },
+  "clinical_explanation": {
+    "provenance": "editorial",
+    "value": "A known COPD pattern of barrel chest, accessory muscle use and prolonged expiration with diffuse wheeze, worsening over three days with a productive cough and an SpO2 of 86%, is an acute exacerbation; the arterial blood gas showing pH 7.28 with pCO2 62 and pO2 55 establishes acute hypercapnic respiratory failure. Management is titrated oxygen to 88-92%, nebulized bronchodilators, systemic corticosteroids and non-invasive ventilation, which corrects the acidosis and hypercapnia and is the intervention that changes outcome. Pneumonia is unlikely with hyperinflation and no infiltrate, pulmonary embolism would typically show a clear chest with sudden dyspnea but no hypercapnia, and heart failure would produce crackles and an elevated BNP rather than a BNP of 180. Uncontrolled high-flow oxygen and sedation would both worsen carbon dioxide retention."
+  },
+  "scoring_rubric": { "diagnosis_scoring": "graded", "diagnosis_weights": { "correct": 20, "near_miss": 2, "wrong": 0 }, "low_value_penalty_threshold": 2, "low_value_penalty_per_excess": -1, "harmful_always_negative": true },
+  "validation": { "option_length_parity": true, "correct_not_longest": true, "stage_progression_rule": "each stage must introduce at least one documented_fact or reveal not present in any earlier stage" }
+}

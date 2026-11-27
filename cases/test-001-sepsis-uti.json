@@ -1,0 +1,134 @@
+{
+  "case_id": "TEST-001",
+  "specialty": "Infectious Diseases",
+  "difficulty": "intermediate",
+  "generated": true,
+  "generated_note": "AI-generated educational scenario for app testing only. Not a real patient case. Replace with licensed real case before production.",
+  "source": {
+    "display_at_start": { "venue_name": "Test Case Library", "program": "Internal Medicine" },
+    "reveal_at_end": {
+      "title": "AI-generated test scenario",
+      "license": "N/A — synthetic content for testing",
+      "attribution_text": "Synthetic educational case created for application testing. Not derived from a real patient."
+    }
+  },
+  "patient": { "age": 72, "sex": "female" },
+  "stages": [
+    {
+      "stage": 1, "type": "presentation_and_differential", "selection_limit": 3,
+      "documented_facts": {
+        "chief_complaint": { "value": "2 days of fever and confusion", "provenance": "synthetic" },
+        "vitals": { "HR": 118, "BP": "88/54", "RR": 24, "T": "39.1C", "SpO2_RA": "94%" },
+        "brief_exam": { "general": "lethargic, dry mucous membranes", "abdomen": "suprapubic tenderness", "skin": "no rash", "lungs": "clear" }
+      },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 3 most likely diagnostic categories.",
+        "options": [
+          { "id": "A", "text": "Septic shock", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "Urinary infection", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "Acute delirium", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Lobar pneumonia", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "E", "text": "Meningitis", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "F", "text": "Ketoacidosis", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "G", "text": "Acute stroke", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "H", "text": "Cardiac infarction", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "I", "text": "Pulmonary embolism", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "J", "text": "Acute renal injury", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "K", "text": "Hypoglycemia", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "L", "text": "Alcohol withdrawal", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Adrenal crisis", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "N", "text": "Cholangitis", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "O", "text": "Cellulitis", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "initial_management", "substage": "2a", "selection_limit": 4,
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Before laboratory results are available, select up to 4 appropriate initial management actions.",
+        "options": [
+          { "id": "A", "text": "IV crystalloid bolus", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "B", "text": "Blood cultures first", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "C", "text": "Broad-spectrum antibiotics", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "D", "text": "Urine culture and analysis", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "Oxygen to target saturation", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "F", "text": "Telemetry monitoring", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "IV loop diuretic", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "H", "text": "Beta-blocker for heart rate", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "I", "text": "NSAIDs for fever", "tier": "harmful", "score": -10, "correct": false },
+          { "id": "J", "text": "Delay antibiotics for CT", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "K", "text": "Empirical antifungals", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "L", "text": "Oral rehydration only", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Chest physiotherapy", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "N", "text": "Steroids without indication", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "O", "text": "Immediate dialysis", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "investigation_selection", "substage": "2b", "selection_limit": 5, "visibility": "shared",
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 5 investigations to order.",
+        "options": [
+          { "id": "A", "text": "CBC with differential", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "Serum lactate", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "Renal function tests", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Urinalysis, culture", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "Blood cultures", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "F", "text": "Chest radiograph", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "Arterial blood gas", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "H", "text": "Coagulation profile", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "I", "text": "CT abdomen, contrast", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "J", "text": "Serum troponin", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "K", "text": "D-dimer assay", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "L", "text": "Lumbar puncture", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "M", "text": "Abdominal ultrasound", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "N", "text": "Thyroid function tests", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "O", "text": "Cortisol level", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      },
+      "shared_results": {
+        "provenance": "synthetic",
+        "labs": { "WBC": "18.2", "lactate": "4.1", "creatinine": "2.3 (baseline 0.9)", "urinalysis": "positive nitrites and leukocyte esterase" },
+        "imaging": { "CXR": "clear", "ABG": "metabolic acidosis" }
+      }
+    },
+    {
+      "stage": 3, "type": "final_diagnosis_and_definitive_management", "selection_limit": 1,
+      "documented_facts": { "post_stabilization": { "value": "Patient remains hypotensive after 30 mL/kg crystalloid; urine output low.", "provenance": "synthetic" } },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select the single best combined diagnosis and definitive management plan.",
+        "options": [
+          { "id": "A", "text": "Urosepsis with AKI — antibiotics and ICU care", "score": 20, "correct": true, "classification": "correct" },
+          { "id": "B", "text": "Sepsis of unclear source — IV antibiotics", "score": 2, "correct": false, "classification": "near_miss" },
+          { "id": "C", "text": "Pneumonia with sepsis — antibiotics and oxygen", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "D", "text": "Diabetic ketoacidosis — insulin and fluids", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "E", "text": "Meningitis — ceftriaxone and lumbar puncture", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "F", "text": "Acute stroke — thrombolysis", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "G", "text": "Myocardial infarction — PCI", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "H", "text": "Pulmonary embolism — anticoagulation", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "I", "text": "Adrenal crisis — steroids and fluids", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "J", "text": "Cholangitis — ERCP and antibiotics", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "K", "text": "Alcohol withdrawal — benzodiazepines", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "L", "text": "Hypoglycemia — IV dextrose", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "M", "text": "Cellulitis — IV antibiotics", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "N", "text": "Pancreatitis — fluids and analgesia", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "O", "text": "Anaphylaxis — IM epinephrine", "score": 0, "correct": false, "classification": "wrong" }
+        ]
+      }
+    }
+  ],
+  "final_diagnosis": { "value": "Urosepsis with septic shock and acute kidney injury", "provenance": "synthetic" },
+  "clinical_explanation": {
+    "provenance": "editorial",
+    "value": "An elderly patient with fever, hypotension, tachycardia and new confusion after two days of urinary symptoms has sepsis from a urinary source until proven otherwise: suprapubic tenderness and nitrite-positive urine make pyelonephritis or urosepsis the leading site, and lactate 4.1 with creatinine 2.3 (baseline 0.9) confirms perfusion failure plus acute kidney injury. Hypotension that persists after 30 mL/kg of crystalloid defines septic shock and mandates vasopressors and ICU-level care, while the obstructed, infected urinary tract needs source control. Pneumonia is unlikely with a clear chest film and no respiratory signs, meningitis lacks meningismus in a patient with an obvious urinary focus, and ketoacidosis or adrenal crisis do not explain the pyuria and positive nitrites."
+  },
+  "scoring_rubric": { "diagnosis_scoring": "graded", "diagnosis_weights": { "correct": 20, "near_miss": 2, "wrong": 0 }, "low_value_penalty_threshold": 2, "low_value_penalty_per_excess": -1, "harmful_always_negative": true },
+  "validation": { "option_length_parity": true, "correct_not_longest": true, "stage_progression_rule": "each stage must introduce at least one documented_fact or reveal not present in any earlier stage" }
+}

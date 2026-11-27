@@ -1,0 +1,130 @@
+{
+  "case_id": "TEST-005",
+  "specialty": "Cardiology",
+  "difficulty": "intermediate",
+  "generated": true,
+  "generated_note": "AI-generated educational scenario for app testing only. Not a real patient case.",
+  "source": {
+    "display_at_start": { "venue_name": "Test Case Library", "program": "Internal Medicine" },
+    "reveal_at_end": { "title": "AI-generated test scenario", "license": "N/A — synthetic content for testing", "attribution_text": "Synthetic educational case created for application testing. Not derived from a real patient." }
+  },
+  "patient": { "age": 61, "sex": "male" },
+  "stages": [
+    {
+      "stage": 1, "type": "presentation_and_differential", "selection_limit": 3,
+      "documented_facts": {
+        "chief_complaint": { "value": "1 hour of crushing chest pain radiating to the left arm, with diaphoresis", "provenance": "synthetic" },
+        "vitals": { "HR": 98, "BP": "142/88", "RR": 22, "SpO2_RA": "96%" },
+        "brief_exam": { "general": "anxious, diaphoretic", "cardiac": "no murmur", "lungs": "clear" }
+      },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 3 most likely diagnostic categories.",
+        "options": [
+          { "id": "A", "text": "Anterior STEMI", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "Coronary syndrome", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "Aortic dissection", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Pulmonary embolism", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "E", "text": "Pericarditis", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "F", "text": "Reflux disease", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "G", "text": "Lobar pneumonia", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "H", "text": "Pneumothorax", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "I", "text": "Esophageal spasm", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "J", "text": "Costochondritis", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "K", "text": "Acute pancreatitis", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "L", "text": "Cholecystitis", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Anxiety attack", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "N", "text": "Herpes zoster", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "O", "text": "Rib fracture", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "initial_management", "substage": "2a", "selection_limit": 4,
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Before laboratory results are available, select up to 4 appropriate initial management actions.",
+        "options": [
+          { "id": "A", "text": "Aspirin 325 mg chewed", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "B", "text": "12-lead ECG within 10 minutes", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "C", "text": "Oxygen when hypoxemic", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Activate catheterization lab", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "Nitroglycerin if not hypotensive", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "F", "text": "IV access and telemetry", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "NSAIDs for chest pain", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "H", "text": "Wait for troponin before ECG", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "I", "text": "Oral intake only and observe", "tier": "harmful", "score": -10, "correct": false },
+          { "id": "J", "text": "Discharge with outpatient follow-up", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "K", "text": "Empirical antibiotics", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "L", "text": "Beta-blocker bolus in hypotension", "tier": "harmful", "score": -10, "correct": false },
+          { "id": "M", "text": "Anticoagulation for suspected PE", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "N", "text": "Emergent pericardiocentesis", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "O", "text": "Chest tube placement", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "investigation_selection", "substage": "2b", "selection_limit": 5, "visibility": "shared",
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 5 investigations to order.",
+        "options": [
+          { "id": "A", "text": "12-lead ECG", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "Serum troponin", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "CBC with diff", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Coagulation", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "Renal function", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "F", "text": "Chest X-ray", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "Electrolytes", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "H", "text": "Lipid panel", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "I", "text": "D-dimer assay", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "J", "text": "CT chest scan", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "K", "text": "Abdominal US", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "L", "text": "Blood cultures", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Lumbar puncture", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "N", "text": "Thyroid studies", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "O", "text": "Urinalysis", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      },
+      "shared_results": {
+        "provenance": "synthetic",
+        "labs": { "troponin": "8.2", "creatinine": "1.0" },
+        "imaging": { "ECG": "ST elevation V1-V4", "CXR": "normal" }
+      }
+    },
+    {
+      "stage": 3, "type": "final_diagnosis_and_definitive_management", "selection_limit": 1,
+      "documented_facts": { "post_stabilization": { "value": "Patient remains chest-pain free after aspirin and nitroglycerin; cath lab ready.", "provenance": "synthetic" } },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select the single best combined diagnosis and definitive management plan.",
+        "options": [
+          { "id": "A", "text": "Anterior STEMI — emergent PCI", "score": 20, "correct": true, "classification": "correct" },
+          { "id": "B", "text": "ACS — aspirin and cardiology consult", "score": 2, "correct": false, "classification": "near_miss" },
+          { "id": "C", "text": "Aortic dissection — emergent surgery", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "D", "text": "Pulmonary embolism — anticoagulation", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "E", "text": "Pericarditis — NSAIDs and colchicine", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "F", "text": "GERD — proton pump inhibitor", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "G", "text": "Pneumonia — antibiotics", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "H", "text": "Pneumothorax — chest tube", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "I", "text": "Esophageal spasm — CCB", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "J", "text": "Costochondritis — NSAIDs", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "K", "text": "Pancreatitis — fluids and analgesia", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "L", "text": "Cholecystitis — IV antibiotics", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "M", "text": "Anxiety attack — benzodiazepines", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "N", "text": "Herpes zoster — antivirals", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "O", "text": "Rib fracture — analgesia", "score": 0, "correct": false, "classification": "wrong" }
+        ]
+      }
+    }
+  ],
+  "final_diagnosis": { "value": "Anterior ST-elevation myocardial infarction due to LAD occlusion", "provenance": "synthetic" },
+  "clinical_explanation": {
+    "provenance": "editorial",
+    "value": "Crushing chest pain radiating to the left arm with diaphoresis in a 61-year-old is acute coronary syndrome until the ECG says otherwise, and ST elevation across V1-V4 with a troponin of 8.2 localizes an anterior infarct to the left anterior descending artery. The decisive step is reperfusion: chew aspirin, obtain a 12-lead ECG within ten minutes and activate the catheterization laboratory for primary PCI, adding oxygen only if hypoxic and nitroglycerin only if not hypotensive. Aortic dissection is excluded by the absence of a pulse deficit, widened mediastinum or tearing pain, pulmonary embolism by the focal ST elevation and normal chest film, and pericarditis by the territorial ST changes without PR depression. Waiting for troponin before an ECG, giving NSAIDs, or discharging the patient would each be harmful."
+  },
+  "scoring_rubric": { "diagnosis_scoring": "graded", "diagnosis_weights": { "correct": 20, "near_miss": 2, "wrong": 0 }, "low_value_penalty_threshold": 2, "low_value_penalty_per_excess": -1, "harmful_always_negative": true },
+  "validation": { "option_length_parity": true, "correct_not_longest": true, "stage_progression_rule": "each stage must introduce at least one documented_fact or reveal not present in any earlier stage" }
+}

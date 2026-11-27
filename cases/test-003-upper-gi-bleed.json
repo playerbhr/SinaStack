@@ -1,0 +1,130 @@
+{
+  "case_id": "TEST-003",
+  "specialty": "Gastroenterology",
+  "difficulty": "intermediate",
+  "generated": true,
+  "generated_note": "AI-generated educational scenario for app testing only. Not a real patient case.",
+  "source": {
+    "display_at_start": { "venue_name": "Test Case Library", "program": "Internal Medicine" },
+    "reveal_at_end": { "title": "AI-generated test scenario", "license": "N/A — synthetic content for testing", "attribution_text": "Synthetic educational case created for application testing. Not derived from a real patient." }
+  },
+  "patient": { "age": 54, "sex": "male" },
+  "stages": [
+    {
+      "stage": 1, "type": "presentation_and_differential", "selection_limit": 3,
+      "documented_facts": {
+        "chief_complaint": { "value": "1 day of melena and lightheadedness", "provenance": "synthetic" },
+        "vitals": { "HR": 112, "BP": "96/60", "RR": 20, "SpO2_RA": "98%" },
+        "brief_exam": { "general": "pale, dry mucous membranes", "abdomen": "epigastric tenderness, no rebound", "rectal": "melena on exam" }
+      },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 3 most likely diagnostic categories.",
+        "options": [
+          { "id": "A", "text": "Upper GI bleeding", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "Peptic ulcer disease", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "Hemorrhagic shock", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Lower GI bleeding", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "E", "text": "Acute pancreatitis", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "F", "text": "Myocardial infarction", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "G", "text": "Mesenteric ischemia", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "H", "text": "Bowel obstruction", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "I", "text": "Aortic aneurysm rupture", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "J", "text": "Gastric cancer", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "K", "text": "Esophageal varices", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "L", "text": "Mallory-Weiss tear", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "M", "text": "Diverticulitis", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "N", "text": "Inflammatory colitis", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "O", "text": "Hemolytic anemia", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "initial_management", "substage": "2a", "selection_limit": 4,
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Before laboratory results are available, select up to 4 appropriate initial management actions.",
+        "options": [
+          { "id": "A", "text": "Two large-bore IV lines", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "B", "text": "IV crystalloid resuscitation", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "C", "text": "Type and crossmatch", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "D", "text": "IV proton pump inhibitor", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "Nasogastric tube placement", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "F", "text": "Urinary catheter for output", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "Oral intake of clear fluids", "tier": "harmful", "score": -10, "correct": false },
+          { "id": "H", "text": "NSAIDs for abdominal pain", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "I", "text": "Early discharge with follow-up", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "J", "text": "Full anticoagulation", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "K", "text": "Empirical antibiotics", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "L", "text": "Antiemetics only, no fluids", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Beta-blocker for tachycardia", "tier": "harmful", "score": -10, "correct": false },
+          { "id": "N", "text": "Delay IV access until endoscopy", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "O", "text": "Stress-dose steroids", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "investigation_selection", "substage": "2b", "selection_limit": 5, "visibility": "shared",
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 5 investigations to order.",
+        "options": [
+          { "id": "A", "text": "Full blood count", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "Coagulation test", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "Renal profile", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Type and screen", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "12-lead ECG", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "F", "text": "Liver enzymes", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "Chest X-ray", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "H", "text": "Abdomen ultrasound", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "I", "text": "CT abdomen", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "J", "text": "Serum troponin", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "K", "text": "D-dimer assay", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "L", "text": "Blood cultures", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Lumbar puncture", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "N", "text": "Thyroid studies", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "O", "text": "Urinalysis", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      },
+      "shared_results": {
+        "provenance": "synthetic",
+        "labs": { "Hgb": "7.2", "platelets": "180k", "BUN": "42", "creatinine": "1.1", "INR": "1.1" },
+        "imaging": { "ECG": "normal sinus rhythm" }
+      }
+    },
+    {
+      "stage": 3, "type": "final_diagnosis_and_definitive_management", "selection_limit": 1,
+      "documented_facts": { "post_stabilization": { "value": "After 2 units packed RBCs, HR 98, BP 110/70; endoscopy shows a Forrest IIa duodenal ulcer.", "provenance": "synthetic" } },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select the single best combined diagnosis and definitive management plan.",
+        "options": [
+          { "id": "A", "text": "Peptic ulcer bleed — IV PPI, endoscopy", "score": 20, "correct": true, "classification": "correct" },
+          { "id": "B", "text": "Upper GI bleed of unclear source — endoscopy", "score": 2, "correct": false, "classification": "near_miss" },
+          { "id": "C", "text": "Lower GI bleed — colonoscopy", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "D", "text": "Acute pancreatitis — fluids and analgesia", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "E", "text": "Myocardial infarction — PCI", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "F", "text": "Mesenteric ischemia — emergent surgery", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "G", "text": "Bowel obstruction — nasogastric decompression", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "H", "text": "Aortic aneurysm rupture — vascular surgery", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "I", "text": "Gastric cancer — oncology referral", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "J", "text": "Esophageal varices — band ligation", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "K", "text": "Mallory-Weiss tear — observation", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "L", "text": "Diverticulitis — antibiotics", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "M", "text": "Inflammatory bowel disease — steroids", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "N", "text": "Hemolytic anemia — steroids", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "O", "text": "Sepsis of unknown source — antibiotics", "score": 0, "correct": false, "classification": "wrong" }
+        ]
+      }
+    }
+  ],
+  "final_diagnosis": { "value": "Bleeding duodenal peptic ulcer with hemorrhagic shock", "provenance": "synthetic" },
+  "clinical_explanation": {
+    "provenance": "editorial",
+    "value": "Melena with presyncope, tachycardia, orthostatic blood pressure and a hemoglobin of 7.2 in a patient with epigastric tenderness places the bleed above the ligament of Treitz, and hemorrhagic shock explains the lightheadedness and narrow pulse pressure. Endoscopy showing a Forrest IIa duodenal ulcer is the decisive finding: an actively oozing peptic ulcer, treated with high-dose IV proton pump inhibitor and endoscopic hemostasis after resuscitation with blood products. A lower GI source would present with hematochezia rather than melena, varices require portal hypertension and are far less likely without stigmata of liver disease, and pancreatitis, mesenteric ischemia or aortic rupture do not explain the melena with a normal abdominal exam apart from epigastric tenderness."
+  },
+  "scoring_rubric": { "diagnosis_scoring": "graded", "diagnosis_weights": { "correct": 20, "near_miss": 2, "wrong": 0 }, "low_value_penalty_threshold": 2, "low_value_penalty_per_excess": -1, "harmful_always_negative": true },
+  "validation": { "option_length_parity": true, "correct_not_longest": true, "stage_progression_rule": "each stage must introduce at least one documented_fact or reveal not present in any earlier stage" }
+}

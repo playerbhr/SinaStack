@@ -1,0 +1,130 @@
+{
+  "case_id": "TEST-002",
+  "specialty": "Cardiology",
+  "difficulty": "intermediate",
+  "generated": true,
+  "generated_note": "AI-generated educational scenario for app testing only. Not a real patient case.",
+  "source": {
+    "display_at_start": { "venue_name": "Test Case Library", "program": "Internal Medicine" },
+    "reveal_at_end": { "title": "AI-generated test scenario", "license": "N/A — synthetic content for testing", "attribution_text": "Synthetic educational case created for application testing. Not derived from a real patient." }
+  },
+  "patient": { "age": 68, "sex": "male" },
+  "stages": [
+    {
+      "stage": 1, "type": "presentation_and_differential", "selection_limit": 3,
+      "documented_facts": {
+        "chief_complaint": { "value": "5 days of progressive dyspnea, orthopnea, and paroxysmal nocturnal dyspnea", "provenance": "synthetic" },
+        "vitals": { "HR": 104, "BP": "156/92", "RR": 28, "SpO2_RA": "88%" },
+        "brief_exam": { "neck": "elevated JVP", "lungs": "bibasilar crackles to mid-lungs", "extremities": "2+ pitting edema", "cardiac": "S3 gallop" }
+      },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 3 most likely diagnostic categories.",
+        "options": [
+          { "id": "A", "text": "Decompensated HF", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "Coronary syndrome", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "Valvular disease", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "COPD exacerbation", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "E", "text": "Pulmonary embolism", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "F", "text": "Lobar pneumonia", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "G", "text": "Cardiac tamponade", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "H", "text": "Nephrotic syndrome", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "I", "text": "Cirrhosis with ascites", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "J", "text": "Severe anemia", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "K", "text": "Hyperthyroidism", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "L", "text": "Pneumothorax", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Aortic dissection", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "N", "text": "Hypertensive emergency", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "O", "text": "Anaphylactic shock", "tier": "low_value", "score": 0, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "initial_management", "substage": "2a", "selection_limit": 4,
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Before laboratory results are available, select up to 4 appropriate initial management actions.",
+        "options": [
+          { "id": "A", "text": "IV loop diuretic", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "B", "text": "Oxygen or NIV support", "tier": "highly_appropriate", "score": 15, "correct": true },
+          { "id": "C", "text": "Sit patient upright", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Telemetry monitoring", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "Afterload reduction", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "F", "text": "Urinary catheter", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "IV fluid bolus", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "H", "text": "Beta-blocker bolus", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "I", "text": "NSAIDs for pain", "tier": "harmful", "score": -10, "correct": false },
+          { "id": "J", "text": "Nitrates in hypotension", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "K", "text": "Empirical antibiotics", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "L", "text": "Anticoagulation for PE", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "M", "text": "Pericardiocentesis", "tier": "harmful", "score": -15, "correct": false },
+          { "id": "N", "text": "Oral rehydration", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "O", "text": "Immediate cardioversion", "tier": "low_value", "score": -5, "correct": false }
+        ]
+      }
+    },
+    {
+      "stage": 2, "type": "investigation_selection", "substage": "2b", "selection_limit": 5, "visibility": "shared",
+      "documented_facts": {},
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select up to 5 investigations to order.",
+        "options": [
+          { "id": "A", "text": "Serum BNP level", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "B", "text": "Troponin level", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "C", "text": "12-lead ECG", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "D", "text": "Chest X-ray", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "E", "text": "Renal profile", "tier": "highly_appropriate", "score": 10, "correct": true },
+          { "id": "F", "text": "Echocardiography", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "G", "text": "Blood gases", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "H", "text": "CBC with diff", "tier": "moderately_useful", "score": 5, "correct": false },
+          { "id": "I", "text": "D-dimer assay", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "J", "text": "CT chest scan", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "K", "text": "Blood cultures", "tier": "low_value", "score": 0, "correct": false },
+          { "id": "L", "text": "Thyroid studies", "tier": "low_value", "score": 1, "correct": false },
+          { "id": "M", "text": "Abdominal US", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "N", "text": "Lumbar puncture", "tier": "unnecessary", "score": 0, "correct": false },
+          { "id": "O", "text": "Early angiogram", "tier": "low_value", "score": 1, "correct": false }
+        ]
+      },
+      "shared_results": {
+        "provenance": "synthetic",
+        "labs": { "BNP": "3200", "troponin": "mildly elevated", "creatinine": "1.6" },
+        "imaging": { "CXR": "pulmonary edema", "ECG": "sinus tachycardia with LVH" }
+      }
+    },
+    {
+      "stage": 3, "type": "final_diagnosis_and_definitive_management", "selection_limit": 1,
+      "documented_facts": { "post_stabilization": { "value": "Patient improves with diuresis but remains dyspneic on minimal exertion; ejection fraction 35% on echo.", "provenance": "synthetic" } },
+      "question": {
+        "provenance": "editorial",
+        "prompt": "Select the single best combined diagnosis and definitive management plan.",
+        "options": [
+          { "id": "A", "text": "ADHF with fluid overload — diuretics and nitrates", "score": 20, "correct": true, "classification": "correct" },
+          { "id": "B", "text": "ACS with heart failure — coronary angiography", "score": 2, "correct": false, "classification": "near_miss" },
+          { "id": "C", "text": "COPD exacerbation — bronchodilators and steroids", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "D", "text": "Pulmonary embolism — anticoagulation", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "E", "text": "Pneumonia with sepsis — antibiotics", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "F", "text": "Cardiac tamponade — pericardiocentesis", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "G", "text": "Nephrotic syndrome — diuretics and ACE inhibitor", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "H", "text": "Cirrhosis with ascites — paracentesis and diuretics", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "I", "text": "Severe anemia — blood transfusion", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "J", "text": "Hyperthyroidism — beta-blocker and methimazole", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "K", "text": "Pneumothorax — tube thoracostomy", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "L", "text": "Aortic dissection — emergent surgery", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "M", "text": "Hypertensive emergency — IV vasodilators", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "N", "text": "Anaphylaxis — IM epinephrine", "score": 0, "correct": false, "classification": "wrong" },
+          { "id": "O", "text": "Diabetic ketoacidosis — insulin and fluids", "score": 0, "correct": false, "classification": "wrong" }
+        ]
+      }
+    }
+  ],
+  "final_diagnosis": { "value": "Acute decompensated heart failure with reduced ejection fraction due to volume overload", "provenance": "synthetic" },
+  "clinical_explanation": {
+    "provenance": "editorial",
+    "value": "Five days of progressive dyspnea with orthopnea and paroxysmal nocturnal dyspnea, an elevated JVP, bibasilar crackles, pitting edema and an S3 gallop describe volume overload from decompensated heart failure rather than a primary pulmonary process. A BNP of 3200 with pulmonary edema on chest film and an ejection fraction of 35% confirms acute decompensated heart failure with reduced ejection fraction, where IV loop diuresis plus afterload reduction is definitive. COPD exacerbation and pneumonia would not produce the S3, raised JVP and systemic edema; tamponade is excluded by the absence of pulsus paradoxus and shock; nephrotic and cirrhotic edema lack the pulmonary congestion and elevated filling pressures seen here."
+  },
+  "scoring_rubric": { "diagnosis_scoring": "graded", "diagnosis_weights": { "correct": 20, "near_miss": 2, "wrong": 0 }, "low_value_penalty_threshold": 2, "low_value_penalty_per_excess": -1, "harmful_always_negative": true },
+  "validation": { "option_length_parity": true, "correct_not_longest": true, "stage_progression_rule": "each stage must introduce at least one documented_fact or reveal not present in any earlier stage" }
+}
