@@ -103,6 +103,7 @@ function register(bot) {
     }
 
     db.addPlayer(match.id, ctx.from);
+    gameEngine.touchMatch(match.id);
     await ctx.reply(messages.text.joined);
   });
 
@@ -122,6 +123,7 @@ function register(bot) {
     }
 
     db.addPlayer(match.id, ctx.from);
+    gameEngine.touchMatch(match.id);
     await ctx.answerCbQuery(messages.text.joinedToast);
   });
 

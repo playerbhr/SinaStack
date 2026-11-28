@@ -21,7 +21,8 @@ function bold(value) {
   return `*${esc(value)}*`;
 }
 
-const SEP = '━━━━━━━━━━';
+const SEP = '━━━━━━━━━━━━━━━';
+const MEDALS = ['🥇', '🥈', '🥉'];
 
 function displayName(player) {
   const first = (player.first_name || '').trim();
@@ -30,19 +31,25 @@ function displayName(player) {
   return `Player ${player.user_id}`;
 }
 
-/** Plain-text leaderboard (admin replies). */
+/** Plain-text leaderboard (admin replies), with medals for the top three. */
 function formatLeaderboard(standings) {
-  if (!standings || standings.length === 0) return 'No players joined.';
+  if (!standings || standings.length === 0) return '👤 No players joined yet.';
   return standings
-    .map((p, i) => `${i + 1}. ${displayName(p)} — ${p.total_score} pts`)
+    .map((p, i) => {
+      const rank = MEDALS[i] || `${i + 1}.`;
+      return `${rank} ${displayName(p)} — ${p.total_score} pts`;
+    })
     .join('\n');
 }
 
-/** MarkdownV2 leaderboard (group posts). */
+/** MarkdownV2 leaderboard (group posts), with medals for the top three. */
 function formatLeaderboardMarkdown(standings) {
-  if (!standings || standings.length === 0) return esc('No players joined.');
+  if (!standings || standings.length === 0) return esc('👤 No players joined yet.');
   return standings
-    .map((p, i) => `${i + 1}\\. ${esc(displayName(p))} — ${esc(p.total_score)} pts`)
+    .map((p, i) => {
+      const rank = MEDALS[i] || `${i + 1}\\.`;
+      return `${rank} ${esc(displayName(p))} — ${esc(p.total_score)} pts`;
+    })
     .join('\n');
 }
 
@@ -81,18 +88,18 @@ const VITAL_FIELDS = [
 function renderCasePresentation(caseData, stage1) {
   const facts = (stage1 && stage1.documented_facts) || {};
   const patient = (caseData && caseData.patient) || {};
-  const parts = [bold('🏥 Case Presentation'), SEP];
+  const parts = [bold('🏥 CASE PRESENTATION'), SEP, ''];
 
   if (patient.age !== undefined && patient.age !== null && patient.sex) {
-    parts.push(`• ${bold('Patient:')} ${esc(`${patient.age}-year-old ${patient.sex}`)}`);
+    parts.push(`👤 ${bold('Patient:')} ${esc(`${patient.age}-year-old ${patient.sex}`)}`);
   } else if (patient.age !== undefined && patient.age !== null) {
-    parts.push(`• ${bold('Patient:')} ${esc(`${patient.age}-year-old`)}`);
+    parts.push(`👤 ${bold('Patient:')} ${esc(`${patient.age}-year-old`)}`);
   } else if (patient.sex) {
-    parts.push(`• ${bold('Patient:')} ${esc(patient.sex)}`);
+    parts.push(`👤 ${bold('Patient:')} ${esc(patient.sex)}`);
   }
 
   const complaint = factValue(facts.chief_complaint);
-  if (complaint) parts.push(`• ${bold('Chief complaint:')} ${esc(complaint)}`);
+  if (complaint) parts.push(`💬 ${bold('Chief complaint:')} ${esc(complaint)}`);
 
   const vitals = facts.vitals && typeof facts.vitals === 'object' ? facts.vitals : null;
   if (vitals) {
@@ -110,18 +117,20 @@ function renderCasePresentation(caseData, stage1) {
       if (!value) continue;
       shown.push(`${humanizeKey(key)} ${value}`);
     }
-    if (shown.length > 0) parts.push(`• ${bold('Vitals:')} ${esc(shown.join(', '))}`);
+    if (shown.length > 0) parts.push('', `💓 ${bold('Vitals:')} ${esc(shown.join(', '))}`);
   }
 
   const exam = facts.brief_exam && typeof facts.brief_exam === 'object' ? facts.brief_exam : null;
   if (exam) {
+    parts.push('', bold('🩺 EXAM'));
     for (const [system, entry] of Object.entries(exam)) {
       const value = factValue(entry);
       if (!value) continue;
-      parts.push(`• ${bold(`Exam — ${humanizeKey(system)}:`)} ${esc(value)}`);
+      parts.push(`▪️ ${bold(`${humanizeKey(system)}:`)} ${esc(value)}`);
     }
   }
 
+  parts.push('', SEP);
   return parts.join('\n');
 }
 
@@ -134,15 +143,35 @@ function renderClinicalUpdate(stage3) {
   const update = factValue(facts.post_stabilization);
   if (!update) return null;
 
-  return [bold('📈 Clinical Update'), SEP, `• ${bold('Update:')} ${esc(update)}`].join('\n');
+  return [bold('📈 CLINICAL UPDATE'), SEP, '', `🆕 ${bold('Update:')} ${esc(update)}`, '', SEP].join(
+    '\n'
+  );
 }
 
 function matchEnded(caseId) {
   return [
-    bold('🛑 Match ended by admin'),
+    bold('🛑 MATCH ENDED'),
     SEP,
-    `• ${bold('Case:')} ${esc(caseId)}`,
-    `• ${bold('Status:')} ${esc('cancelled — no scores will be recorded')}`,
+    '',
+    `📁 ${bold('Case:')} ${esc(caseId)}`,
+    `🚫 ${bold('Status:')} ${esc('cancelled — no scores will be recorded')}`,
+    '',
+    esc('Thanks for playing! 🎲'),
+    SEP,
+  ].join('\n');
+}
+
+function matchExpired(caseId, minutes) {
+  return [
+    bold('⌛ MATCH CANCELLED'),
+    SEP,
+    '',
+    `📁 ${bold('Case:')} ${esc(caseId)}`,
+    `💤 ${bold('Reason:')} ${esc(`no button was tapped for ${minutes} minutes`)}`,
+    `🚫 ${bold('Status:')} ${esc('cancelled — no scores will be recorded')}`,
+    '',
+    esc('Start a fresh one with /newgame 🎮'),
+    SEP,
   ].join('\n');
 }
 
@@ -151,42 +180,70 @@ function matchCreated(caseData) {
   return [
     bold('🏥 CLINICAL REASONING MATCH'),
     SEP,
-    `• ${bold('Case:')} ${esc(caseData.case_id)}`,
-    `• ${bold('Specialty:')} ${esc(caseData.specialty)}`,
-    `• ${bold('Difficulty:')} ${esc(caseData.difficulty)}`,
     '',
-    `• ${bold('Source:')} ${esc(`${source.venue_name} — ${source.program}`)}`,
+    `🎯 ${bold('Case:')} ${esc(caseData.case_id)}`,
+    `🩺 ${bold('Specialty:')} ${esc(caseData.specialty)}`,
+    `📊 ${bold('Difficulty:')} ${esc(caseData.difficulty)}`,
     '',
-    esc('Join by tapping the button below. The admin will start the game when ready.'),
+    `📚 ${bold('Source:')} ${esc(`${source.venue_name} — ${source.program}`)}`,
+    '',
+    SEP,
+    '',
+    esc('🎮 Tap Join below to enter the match.'),
+    esc('▶️ The game admin starts Stage 1 when everyone is in.'),
+    `👥 ${esc('Questions and answers arrive in private chat.')}`,
+    '',
+    SEP,
   ].join('\n');
 }
 
 function stageStarted(stage, seconds) {
   return [
-    bold(`▶️ Stage ${stage} started`),
+    bold(`▶️ STAGE ${stage} STARTED`),
     SEP,
-    esc('Check your private messages to answer.'),
+    '',
+    esc('📬 Check your private messages to answer.'),
     `⏱ ${bold('Time left:')} ${esc(seconds)}s`,
+    '',
+    esc('Good luck! 🍀'),
+    SEP,
   ].join('\n');
 }
 
 function dmQuestion(stage, prompt, limit) {
   return [
-    bold(`📋 Stage ${stage}`),
+    bold(`📋 STAGE ${stage}`),
     SEP,
-    `• ${bold('Prompt:')} ${esc(prompt)}`,
-    `• ${bold('Selection limit:')} ${esc(`${limit} option(s)`)}`,
     '',
-    esc(`Select up to ${limit} option(s). Tap to toggle, then Submit.`),
+    `❓ ${bold('Prompt:')}`,
+    esc(prompt),
+    '',
+    `🔢 ${bold('Selection limit:')} ${esc(`${limit} option(s)`)}`,
+    '',
+    SEP,
+    '',
+    `👆 ${esc('Tap an option to toggle ✅ or ⬜.')}`,
+    `📨 ${esc('Then press Submit to lock your answer.')}`,
+    '',
+    esc('Take your time ⏳'),
+    SEP,
   ].join('\n');
 }
 
 function submitConfirmed(stage) {
-  return `✅ ${bold('Answer locked')} — Stage ${esc(stage)}`;
+  return [
+    `✅ ${bold('Answer locked')} — Stage ${esc(stage)}`,
+    '',
+    esc('Sit tight — the results drop in the group soon 🔬'),
+  ].join('\n');
 }
 
 function stageLockedByTimer(stage) {
-  return `⏰ ${bold('Time expired')} — Stage ${esc(stage)} locked with your current selection`;
+  return [
+    `⏰ ${bold('Time is up')} — Stage ${esc(stage)}`,
+    '',
+    esc('Your current selection was locked and scored.'),
+  ].join('\n');
 }
 
 function formatSharedResults(sharedResults) {
@@ -195,30 +252,34 @@ function formatSharedResults(sharedResults) {
   for (const [key, value] of Object.entries(sharedResults)) {
     if (key === 'provenance') continue;
     if (value && typeof value === 'object' && !Array.isArray(value)) {
-      lines.push(`• ${bold(`${key}:`)}`);
+      lines.push(`▪️ ${bold(`${key}:`)}`);
       for (const [subKey, subValue] of Object.entries(value)) {
-        lines.push(`   ◦ ${bold(`${subKey}:`)} ${esc(subValue)}`);
+        lines.push(`   🔹 ${bold(`${subKey}:`)} ${esc(subValue)}`);
       }
     } else {
-      lines.push(`• ${bold(`${key}:`)} ${esc(value)}`);
+      lines.push(`▪️ ${bold(`${key}:`)} ${esc(value)}`);
     }
   }
   return lines.join('\n');
 }
 
 function stageReveal({ stage, sharedResults, standings, restGap }) {
-  const parts = [bold(`📊 Stage ${stage} results`), SEP];
+  const parts = [bold(`📊 STAGE ${stage} RESULTS`), SEP, ''];
 
   if (stage === '2b') {
     const shared = formatSharedResults(sharedResults);
-    if (shared) parts.push(bold('🔬 Shared investigation results'), SEP, shared, '');
+    if (shared) parts.push(bold('🔬 SHARED INVESTIGATION RESULTS'), '', shared, '', SEP, '');
   }
 
   parts.push(
-    `• ${bold('Leaderboard:')}`,
+    bold('🏆 LEADERBOARD'),
+    '',
     formatLeaderboardMarkdown(standings),
     '',
-    `⏱ ${bold('Time left:')} ${esc(restGap)}s`
+    SEP,
+    '',
+    `⏱ ${bold('Next stage in:')} ${esc(restGap)}s`,
+    esc('▶️ The admin can start it right away.')
   );
   return parts.join('\n');
 }
@@ -226,34 +287,54 @@ function stageReveal({ stage, sharedResults, standings, restGap }) {
 function finalReveal(caseData, standings) {
   const reveal = caseData.source.reveal_at_end || {};
   const parts = [
-    `${bold('🏁 MATCH COMPLETE')} — Case ${esc(caseData.case_id)}`,
+    bold('🏁 MATCH COMPLETE'),
     SEP,
-    `• ${bold('Final diagnosis:')} ${esc(caseData.final_diagnosis.value)}`,
     '',
-    `• ${bold('Clinical explanation:')}`,
+    `🎯 ${bold('Case:')} ${esc(caseData.case_id)}`,
+    '',
+    bold('🩻 FINAL DIAGNOSIS'),
+    esc(caseData.final_diagnosis.value),
+    '',
+    bold('💡 CLINICAL EXPLANATION'),
     esc(
       (caseData.clinical_explanation && caseData.clinical_explanation.value) ||
         '(not provided in this case file)'
     ),
     '',
-    `• ${bold('Source:')}`,
+    bold('📚 SOURCE'),
     esc(reveal.attribution_text || ''),
   ];
 
   if (reveal.url) parts.push('', esc(reveal.url));
 
-  parts.push('', `• ${bold('Final leaderboard:')}`, formatLeaderboardMarkdown(standings));
+  parts.push(
+    '',
+    SEP,
+    '',
+    bold('🏆 FINAL LEADERBOARD'),
+    '',
+    formatLeaderboardMarkdown(standings),
+    '',
+    esc('GG — well played! 👏'),
+    SEP
+  );
   return parts.join('\n');
 }
 
 function status({ stage, secondsRemaining, submitted, total, status: matchStatus }) {
   if (matchStatus === 'joining') {
-    return ['Stage: — (joining)', 'Time remaining: —', `Submitted: 0/${total}`].join('\n');
+    return [
+      '🎯 Stage: — (joining)',
+      '⏱ Time remaining: —',
+      `📨 Submitted: 0/${total}`,
+      '',
+      '💡 Waiting for players to join.',
+    ].join('\n');
   }
   return [
-    `Stage: ${stage}`,
-    `Time remaining: ${secondsRemaining}s`,
-    `Submitted: ${submitted}/${total}`,
+    `🎯 Stage: ${stage}`,
+    `⏱ Time remaining: ${secondsRemaining}s`,
+    `📨 Submitted: ${submitted}/${total}`,
   ].join('\n');
 }
 
@@ -301,6 +382,7 @@ module.exports = {
   renderCasePresentation,
   renderClinicalUpdate,
   matchEnded,
+  matchExpired,
   matchCreated,
   stageStarted,
   dmQuestion,

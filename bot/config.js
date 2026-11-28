@@ -26,6 +26,8 @@ const config = {
   // Game timing
   stageDurationSeconds: toInt(process.env.STAGE_DURATION_SECONDS, 180),
   restGapSeconds: toInt(process.env.REST_GAP_SECONDS, 60),
+  // A match with no button press for this long is cancelled. 0 disables it.
+  inactivityTimeoutMinutes: toInt(process.env.INACTIVITY_TIMEOUT_MINUTES, 20),
 
   // Player limits
   minPlayers: toInt(process.env.MIN_PLAYERS, 1),

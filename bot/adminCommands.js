@@ -11,8 +11,16 @@ const PREVIOUS_STAGE = { '2a': '1', '2b': '2a', '3': '2b' };
 const RECENT_CASE_WINDOW_SECONDS = 24 * 60 * 60;
 const ACTIVE_MATCH_STATUSES = ['joining', 'running', 'paused'];
 
+/**
+ * The bot serves exactly one group (GROUP_CHAT_ID), and inside it every member
+ * may run the match: start a stage, pause/resume, end it, ask for status. There
+ * is no per-user admin in the group. Private chats stay with ADMIN_ID, so a
+ * button forwarded into a DM cannot hand control to anyone else.
+ */
 function isAdmin(ctx) {
-  return Boolean(ctx.from && ctx.from.id === config.adminId);
+  if (!ctx.from) return false;
+  if (!ctx.chat || ctx.chat.type === 'private') return ctx.from.id === config.adminId;
+  return ctx.chat.id === config.groupChatId;
 }
 
 function firstArg(ctx) {  const text = ctx.message && ctx.message.text ? ctx.message.text : '';

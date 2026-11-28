@@ -2,11 +2,13 @@
 
 SinaStack is a Telegram bot for a competitive clinical reasoning game: medical students answer a staged clinical case in private DMs while announcements, stage results and leaderboards are posted in the group. A match runs one case from `cases/` through presentation/differential (stage 1), initial management (2a), investigation selection (2b, where shared results are posted) and a final single-choice diagnosis (3), with a configurable rest gap between stages.
 
+The bot is locked to one group (`GROUP_CHAT_ID`): updates from any other group, supergroup or channel are ignored, and inside that group **every member** can start, pause and end matches as well as use the admin commands.
+
 ## Requirements
 
 - Node.js 20 or newer (`node -v`)
 - A bot token from [@BotFather](https://t.me/BotFather)
-- Your numeric Telegram user id (the admin). `@userinfobot` will tell you.
+- Your numeric Telegram user id, for the private/admin identity (`ADMIN_ID`). `@userinfobot` will tell you.
 - The group chat id of the play group (a negative number, e.g. `-1001234567890`)
 
 ## Setup
@@ -40,7 +42,7 @@ The SQLite database is created on first run at `DB_PATH` (default `data/sinastac
 
 With the admin account and one or more player accounts in the test group:
 
-1. `/newgame` — admin, in the group. Picks a random case not played in this chat in the last 24 hours (falling back to any case), logs `Selected random case <id>` and posts the case header, a Join button, a **▶️ Start Stage 1** button and a **🛑 End Match** button. `/newgame test-001` still loads that specific case.
+1. `/newgame` — anyone, in the group. Picks a random case not played in this chat in the last 24 hours (falling back to any case), logs `Selected random case <id>` and posts the case header, a Join button, a **▶️ Start Stage 1** button and a **🛑 End Match** button. `/newgame test-001` still loads that specific case.
 2. Each player taps **Join** (or sends `/join`). The bot confirms in a DM, which also proves the player has pressed Start in the bot's private chat; if that DM cannot be delivered the join is refused and the group gets a prompt (with a button that opens the bot) telling them to press Start first. A successful tap answers with "You're in" only.
 3. The admin taps **▶️ Start Stage 1**. Each player receives the stage 1 question in DM.
 4. Players tap options to toggle ✅/⬜ (up to the case's selection limit), then **Submit**. The option order is shuffled per player and per stage, so the strongest answers are never the first buttons and the order does not change while that player is answering.
@@ -48,17 +50,19 @@ With the admin account and one or more player accounts in the test group:
 6. Repeat for 2a and 2b. The 2b reveal includes the shared lab/imaging results in the group.
 7. Stage 3 is single-select; after it locks the bot posts the final diagnosis, clinical explanation, source attribution and the final leaderboard.
 
-Only the admin can start a stage: the buttons are always rendered, and a tap from anyone else is answered with "Admin only." Typed `/start_stage 1|2a|2b|3` still works as a fallback and applies the same transition rules, so it is only valid from the state right before that stage.
+Every member of the group can run the match: the buttons are always rendered, and a tap from outside the group (or from a private chat that is not `ADMIN_ID`) is answered with "Admin only." Typed `/start_stage 1|2a|2b|3` still works as a fallback and applies the same transition rules, so it is only valid from the state right before that stage.
 
 Every group message about the match — the lobby post, each "stage started" post and each stage reveal — carries a **🛑 End Match** button for the admin; it ends the match exactly like `/endgame` and the button is removed once the match is cancelled. The button (and `/endgame`) only acts on a match that is still joining, running or paused, so tapping the button on an old message after stage 3 has revealed the final result does nothing but answer "No active match in this chat." and strip the stale keyboard.
 
-Admin commands available during a match: `/status`, `/leaderboard`, `/pause`, `/resume`, `/endgame`.
+Admin commands, available to every member of the group (and to `ADMIN_ID` in DM), during a match: `/status`, `/leaderboard`, `/pause`, `/resume`, `/endgame`.
 
 Notes:
 
 - If the timer expires, unsubmitted players keep whatever they had selected; with nothing selected they score 0 for that stage and get the "Time expired" DM.
 - Once a player submits, their answers for that stage are locked and further taps only show "Stage already locked."
 - `/pause` freezes the running timer (and any rest gap). Players cannot toggle while paused; `/resume` continues from the remaining time.
+- Only `GROUP_CHAT_ID` is served: updates from any other group, supergroup or channel are dropped (logged once per foreign chat), so the bot stays silent if someone adds it elsewhere. Startup refuses to run without `GROUP_CHAT_ID`.
+- An abandoned match is cancelled automatically: if nobody taps a button (Join, Start Stage, an option, Submit, End Match) for `INACTIVITY_TIMEOUT_MINUTES` (default 20), the bot stops the stage/gap timers, marks the match cancelled and posts “⌛ Match cancelled” in the group. Every tap restarts the countdown, and it applies to a lobby nobody joins and to a paused match; `0` disables it.
 
 ## Case files
 

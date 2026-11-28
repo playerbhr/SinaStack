@@ -12,6 +12,9 @@ let bot = null;
 /** matchId -> { kind: 'stage' | 'gap', stageKey, deadline, remainingMs, paused, timeout } */
 const timers = new Map();
 const finishing = new Set();
+/** matchId -> Timeout: cancels a match nobody touches for INACTIVITY_TIMEOUT_MINUTES. */
+const inactivityTimers = new Map();
+const ACTIVE_STATUSES = new Set(['joining', 'running', 'paused']);
 
 function init(telegramBot) {
   bot = telegramBot;
@@ -61,6 +64,60 @@ function clearMatchTimers(matchId) {
 /** Shutdown hook: nothing may remain scheduled once the process is stopping. */
 function clearAllMatchTimers() {
   for (const matchId of [...timers.keys()]) clearMatchTimers(matchId);
+  for (const matchId of [...inactivityTimers.keys()]) clearInactivity(matchId);
+}
+
+/* ------------------------------ inactivity watchdog ----------------------------- */
+
+function clearInactivity(matchId) {
+  const timeout = inactivityTimers.get(matchId);
+  if (timeout) clearTimeout(timeout);
+  inactivityTimers.delete(matchId);
+}
+
+/**
+ * Every button tap (join, start, option, submit, end) re-arms this watchdog, and
+ * when it fires the match is cancelled like /endgame. It runs on its own clock,
+ * separate from the stage and rest-gap timers, so a paused match — or a lobby
+ * nobody joins — expires too.
+ */
+function armInactivity(matchId) {
+  clearInactivity(matchId);
+  const minutes = Number(config.inactivityTimeoutMinutes);
+  if (!Number.isFinite(minutes) || minutes <= 0) return; // watchdog disabled
+
+  const timeout = setTimeout(() => {
+    void onInactivityTimeout(matchId);
+  }, minutes * 60 * 1000);
+  inactivityTimers.set(matchId, timeout);
+}
+
+/** Re-arm after a button tap on a match that is still joinable or in progress. */
+function touchMatch(matchId) {
+  const match = db.getMatch(matchId);
+  if (!match || !ACTIVE_STATUSES.has(match.status)) {
+    clearInactivity(matchId);
+    return;
+  }
+  armInactivity(matchId);
+}
+
+/** Nothing pressed for the whole window: stop the timers and cancel the match. */
+async function onInactivityTimeout(matchId) {
+  inactivityTimers.delete(matchId);
+  // A stage reveal in flight re-arms the watchdog itself once it has posted.
+  if (finishing.has(matchId)) return;
+
+  const match = db.getMatch(matchId);
+  if (!match || !ACTIVE_STATUSES.has(match.status)) return;
+
+  clearMatchTimers(matchId);
+  db.updateMatch(matchId, { status: 'cancelled', current_stage: null, finished_at: nowSeconds() });
+  await sendGroup(
+    match.group_chat_id,
+    messages.matchExpired(match.case_id, Number(config.inactivityTimeoutMinutes)),
+    { parse_mode: 'MarkdownV2' }
+  );
 }
 
 function armStageTimer(matchId, stageKey, ms) {
@@ -174,6 +231,7 @@ function scoreStage(caseData, stageKey, selectedIds) {
 
 async function createMatch(groupChatId, caseData) {
   const matchId = db.createMatch(caseData.case_id, groupChatId);
+  armInactivity(matchId);
   await sendGroup(groupChatId, messages.matchCreated(caseData), {
     parse_mode: 'MarkdownV2',
     ...keyboards.matchLobbyKeyboard(matchId),
@@ -195,6 +253,7 @@ async function startStage(matchId, stageKey) {
     current_stage: stageKey,
     started_at: match.started_at || nowSeconds(),
   });
+  armInactivity(matchId);
 
   await sendGroup(match.group_chat_id, messages.stageStarted(stageKey, seconds), {
     parse_mode: 'MarkdownV2',
@@ -300,6 +359,7 @@ async function finishStage(matchId, stageKey, reason) {
 
     if (stageKey === '3') {
       db.updateMatch(matchId, { status: 'finished', current_stage: null, finished_at: nowSeconds() });
+      clearInactivity(matchId);
       await sendGroup(match.group_chat_id, messages.finalReveal(caseData, standings), {
         parse_mode: 'MarkdownV2',
       });
@@ -325,6 +385,7 @@ async function finishStage(matchId, stageKey, reason) {
     if (!nextStageKey) return;
 
     armGap(matchId, nextStageKey);
+    armInactivity(matchId);
   } finally {
     finishing.delete(matchId);
   }
@@ -368,6 +429,7 @@ function toggleSelection(matchId, userId, stageKey, optionId) {
   }
 
   db.saveSelection(matchId, userId, stageKey, ids);
+  armInactivity(matchId);
 
   return {
     ok: true,
@@ -389,6 +451,7 @@ async function submitStage(matchId, userId, stageKey) {
 
   const ids = db.parseSelectedIds(submission);
   db.lockSubmission(matchId, userId, stageKey, ids);
+  armInactivity(matchId);
 
   await sendDM(userId, messages.submitConfirmed(stageKey), { parse_mode: 'MarkdownV2' });
 
@@ -432,6 +495,7 @@ async function pauseMatch(matchId) {
   }
 
   db.updateMatch(matchId, { status: 'paused' });
+  armInactivity(matchId);
   return true;
 }
 
@@ -440,6 +504,7 @@ async function resumeMatch(matchId) {
   if (!match || match.status !== 'paused') return false;
 
   db.updateMatch(matchId, { status: 'running' });
+  armInactivity(matchId);
 
   const state = timers.get(matchId);
   if (state && state.paused) {
@@ -448,8 +513,6 @@ async function resumeMatch(matchId) {
   }
   return true;
 }
-
-const ACTIVE_STATUSES = new Set(['joining', 'running', 'paused']);
 
 /**
  * Admin cancellation. Only a match that is still joinable or in progress can
@@ -462,6 +525,7 @@ async function endMatch(matchId) {
   if (!match || !ACTIVE_STATUSES.has(match.status)) return null;
 
   clearMatchTimers(matchId);
+  clearInactivity(matchId);
 
   db.updateMatch(matchId, { status: 'cancelled', current_stage: null, finished_at: nowSeconds() });
   await sendGroup(match.group_chat_id, messages.matchEnded(match.case_id), {
@@ -497,6 +561,8 @@ module.exports = {
   secondsRemaining,
   clearMatchTimers,
   clearAllMatchTimers,
+  touchMatch,
+  onInactivityTimeout,
   isPaused,
   sendGroup,
   sendDM,

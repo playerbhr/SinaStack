@@ -63,14 +63,14 @@ function openBotKeyboard(username) {
 
 function joinKeyboard(matchId) {
   return Markup.inlineKeyboard([
-    [Markup.button.callback('Join', `join:${matchId}`)],
+    [Markup.button.callback('🎮 Join', `join:${matchId}`)],
   ]);
 }
 
 /** Lobby post: Join, the admin's stage 1 starter and the end-match control. */
 function matchLobbyKeyboard(matchId) {
   return Markup.inlineKeyboard([
-    [Markup.button.callback('Join', `join:${matchId}`)],
+    [Markup.button.callback('🎮 Join', `join:${matchId}`)],
     [Markup.button.callback('▶️ Start Stage 1', `start:${matchId}:1`)],
     [endMatchButton(matchId)],
   ]);
@@ -110,7 +110,7 @@ function optionsKeyboard(matchId, stageKey, options, selectedIds, userId) {
     ),
   ]);
 
-  rows.push([Markup.button.callback('Submit', `s:${matchId}:${stageKey}`)]);
+  rows.push([Markup.button.callback('✅ Submit', `s:${matchId}:${stageKey}`)]);
   return Markup.inlineKeyboard(rows);
 }
 

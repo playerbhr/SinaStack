@@ -9,6 +9,29 @@ const gameEngine = require('./gameEngine');
 const adminCommands = require('./adminCommands');
 const playerHandlers = require('./playerHandlers');
 
+/**
+ * Updates from any group, supergroup or channel other than GROUP_CHAT_ID are
+ * dropped, so adding the bot to someone else's group does nothing. Private
+ * chats stay open: that is where /start, joins and the stage questions live.
+ */
+function createChatGuard(allowedChatId) {
+  const warned = new Set();
+  return async (ctx, next) => {
+    const chat = ctx.chat;
+    if (!chat || chat.type === 'private') return next();
+    if (chat.id === allowedChatId) return next();
+
+    // One line per foreign chat, not one per message, so a busy group cannot
+    // flood the log.
+    if (!warned.has(chat.id)) {
+      warned.add(chat.id);
+      console.warn(
+        `[guard] ignoring chat ${chat.id} (${chat.title || chat.type}) — not GROUP_CHAT_ID`
+      );
+    }
+  };
+}
+
 function start() {
   if (!config.botToken) {
     console.error('[startup] BOT_TOKEN is missing. Copy .env.example to .env and fill it in.');
@@ -16,6 +39,12 @@ function start() {
   }
   if (!config.adminId) {
     console.error('[startup] ADMIN_ID is missing or not numeric.');
+    process.exit(1);
+  }
+  if (!config.groupChatId) {
+    console.error(
+      '[startup] GROUP_CHAT_ID is missing or not numeric. The bot only serves that one chat.'
+    );
     process.exit(1);
   }
 
@@ -48,6 +77,9 @@ function start() {
 
   const bot = new Telegraf(config.botToken);
   gameEngine.init(bot);
+
+  // Must come first: handlers below never see a foreign group's update.
+  bot.use(createChatGuard(config.groupChatId));
 
   adminCommands.register(bot);
   playerHandlers.register(bot);
@@ -88,4 +120,4 @@ function start() {
   return bot;
 }
 
-module.exports = { start };
+module.exports = { start, createChatGuard };
