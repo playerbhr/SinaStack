@@ -42,7 +42,7 @@ The SQLite database is created on first run at `DB_PATH` (default `data/sinastac
 
 With the admin account and one or more player accounts in the test group:
 
-1. `/newgame` — anyone, in the group. Picks a random case not played in this chat in the last 24 hours (falling back to any case), logs `Selected random case <id>` and posts the case header, a Join button, a **▶️ Start Stage 1** button and a **🛑 End Match** button. `/newgame test-001` still loads that specific case.
+1. `/newgame` — anyone, in the group. The match starts with the **language picker** (radio buttons: 🔘 پارسی / ⚪ English, confirmed with ✅ شروع بازی / Start). The chosen language is remembered for this chat. After that the bot picks a random case not played in this chat in the last 24 hours (falling back to any case), logs `Selected random case <id>` and posts the case header, a Join button, a **▶️ Start Stage 1** button and a **🛑 End Match** button. `/newgame test-001` still loads that specific case.
 2. Each player taps **Join** (or sends `/join`). The bot confirms in a DM, which also proves the player has pressed Start in the bot's private chat; if that DM cannot be delivered the join is refused and the group gets a prompt (with a button that opens the bot) telling them to press Start first. A successful tap answers with "You're in" only.
 3. The admin taps **▶️ Start Stage 1**. Each player receives the stage 1 question in DM.
 4. Players tap options to toggle ✅/⬜ (up to the case's selection limit), then **Submit**. The option order is shuffled per player and per stage, so the strongest answers are never the first buttons and the order does not change while that player is answering.
@@ -63,6 +63,17 @@ Notes:
 - `/pause` freezes the running timer (and any rest gap). Players cannot toggle while paused; `/resume` continues from the remaining time.
 - Only `GROUP_CHAT_ID` is served: updates from any other group, supergroup or channel are dropped (logged once per foreign chat), so the bot stays silent if someone adds it elsewhere. Startup refuses to run without `GROUP_CHAT_ID`.
 - An abandoned match is cancelled automatically: if nobody taps a button (Join, Start Stage, an option, Submit, End Match) for `INACTIVITY_TIMEOUT_MINUTES` (default 20), the bot stops the stage/gap timers, marks the match cancelled and posts “⌛ Match cancelled” in the group. Every tap restarts the countdown, and it applies to a lobby nobody joins and to a paused match; `0` disables it.
+
+## Languages
+
+Each match is played in the language chosen on its picker at `/newgame`: **پارسی** (Persian, the default) or **English**. The choice is stored twice:
+
+- per chat, in `chat_settings`, so the next picker already has the last choice filled in;
+- per match, in `matches.language`, so every later post — stage DMs, reveals, `/status`, cancellation — uses that match's own language.
+
+Persian deliberately keeps clinical vocabulary in English (`Vitals`, `Exam`, `Chief complaint`, `Final diagnosis`, `Clinical explanation`, `Update`) and never translates the case files themselves: the questions, options and case data stay exactly as written in `cases/`. Only the bot's own labels, buttons and instructions are translated. All strings, in both languages, live in `bot/i18n.js`.
+
+Databases created before this feature are migrated in place on startup (the `language` column is added if missing), so an existing deployment keeps its matches.
 
 ## Case files
 
@@ -99,7 +110,8 @@ bot/db.js              SQLite schema + queries
 bot/caseLoader.js      case loading/validation
 bot/gameEngine.js      state machine, timers, scoring
 bot/keyboards.js       inline keyboards
-bot/messages.js        all user-facing text
+bot/i18n.js            every user-facing string, Persian + English
+bot/messages.js        message rendering (MarkdownV2) in the chosen language
 bot/adminCommands.js   admin-only commands
 bot/playerHandlers.js  /join, toggles, submit
 data/                  runtime database (gitignored)

@@ -1,6 +1,7 @@
 'use strict';
 
 const { Markup } = require('telegraf');
+const { t } = require('./i18n');
 
 /* ---------------------------------- shuffle --------------------------------- */
 
@@ -49,36 +50,36 @@ function shuffleOptions(options, seedText) {
 }
 
 /** The admin's cancellation control, repeated on every group message. */
-function endMatchButton(matchId) {
-  return Markup.button.callback('🛑 End Match', `endgame:${matchId}`);
+function endMatchButton(matchId, lang) {
+  return Markup.button.callback(t(lang, 'btnEndMatch'), `endgame:${matchId}`);
 }
 
 /** Sent with the "press Start first" prompt, so the player can open the bot. */
-function openBotKeyboard(username) {
+function openBotKeyboard(username, lang) {
   if (!username) return {};
   return Markup.inlineKeyboard([
-    [Markup.button.url('🤖 Open the bot', `https://t.me/${username}`)],
+    [Markup.button.url(t(lang, 'btnOpenBot'), `https://t.me/${username}`)],
   ]);
 }
 
-function joinKeyboard(matchId) {
+function joinKeyboard(matchId, lang) {
   return Markup.inlineKeyboard([
-    [Markup.button.callback('🎮 Join', `join:${matchId}`)],
+    [Markup.button.callback(t(lang, 'btnJoin'), `join:${matchId}`)],
   ]);
 }
 
 /** Lobby post: Join, the admin's stage 1 starter and the end-match control. */
-function matchLobbyKeyboard(matchId) {
+function matchLobbyKeyboard(matchId, lang) {
   return Markup.inlineKeyboard([
-    [Markup.button.callback('🎮 Join', `join:${matchId}`)],
-    [Markup.button.callback('▶️ Start Stage 1', `start:${matchId}:1`)],
-    [endMatchButton(matchId)],
+    [Markup.button.callback(t(lang, 'btnJoin'), `join:${matchId}`)],
+    [Markup.button.callback(t(lang, 'btnStartStage', 1), `start:${matchId}:1`)],
+    [endMatchButton(matchId, lang)],
   ]);
 }
 
 /** "Stage N started" post: only the end-match control. */
-function stageRunningKeyboard(matchId) {
-  return Markup.inlineKeyboard([[endMatchButton(matchId)]]);
+function stageRunningKeyboard(matchId, lang) {
+  return Markup.inlineKeyboard([[endMatchButton(matchId, lang)]]);
 }
 
 /**
@@ -86,11 +87,25 @@ function stageRunningKeyboard(matchId) {
  * cannot hide an inline button from a subset of chat members, so the button is
  * always rendered and the callback refuses anyone who is not the admin.
  */
-function startStageKeyboard(matchId, stageKey) {
+function startStageKeyboard(matchId, stageKey, lang) {
   if (!stageKey) return {};
   return Markup.inlineKeyboard([
-    [Markup.button.callback(`▶️ Start Stage ${stageKey}`, `start:${matchId}:${stageKey}`)],
-    [endMatchButton(matchId)],
+    [Markup.button.callback(t(lang, 'btnStartStage', stageKey), `start:${matchId}:${stageKey}`)],
+    [endMatchButton(matchId, lang)],
+  ]);
+}
+
+/**
+ * Language picker, drawn as radio buttons: the selected row carries a filled
+ * marker (🔘) and the other an empty one (⚪). Telegram has no native radio
+ * input, so the marks carry the state and a separate Start row confirms it.
+ */
+function languageKeyboard(selected) {
+  const mark = (code) => (code === selected ? '🔘' : '⚪');
+  return Markup.inlineKeyboard([
+    [Markup.button.callback(`${mark('fa')} ${t('fa', 'langName').fa}`, 'lang:fa')],
+    [Markup.button.callback(`${mark('en')} ${t('fa', 'langName').en}`, 'lang:en')],
+    [Markup.button.callback(t(selected, 'btnStartGame'), 'langgo')],
   ]);
 }
 
@@ -99,7 +114,7 @@ function startStageKeyboard(matchId, stageKey) {
  * player's current selections, plus a final Submit row. Callback data carries
  * the option id, never its position, so scoring is unaffected by the order.
  */
-function optionsKeyboard(matchId, stageKey, options, selectedIds, userId) {
+function optionsKeyboard(matchId, stageKey, options, selectedIds, userId, lang) {
   const selected = new Set(selectedIds || []);
   const fingerprint = (options || []).map((option) => `${option.id}#${option.text}`).join('|');
   const ordered = shuffleOptions(options, `${matchId}:${stageKey}:${userId}:${fingerprint}`);
@@ -110,7 +125,7 @@ function optionsKeyboard(matchId, stageKey, options, selectedIds, userId) {
     ),
   ]);
 
-  rows.push([Markup.button.callback('✅ Submit', `s:${matchId}:${stageKey}`)]);
+  rows.push([Markup.button.callback(t(lang, 'btnSubmit'), `s:${matchId}:${stageKey}`)]);
   return Markup.inlineKeyboard(rows);
 }
 
@@ -121,5 +136,6 @@ module.exports = {
   matchLobbyKeyboard,
   stageRunningKeyboard,
   startStageKeyboard,
+  languageKeyboard,
   optionsKeyboard,
 };

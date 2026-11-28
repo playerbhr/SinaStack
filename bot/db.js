@@ -4,12 +4,14 @@ const fs = require('fs');
 const path = require('path');
 const Database = require('better-sqlite3');
 const config = require('./config');
+const { DEFAULT_LANG, normalizeLang } = require('./i18n');
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS matches (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   case_id TEXT NOT NULL,
   group_chat_id INTEGER NOT NULL,
+  language TEXT,
   status TEXT NOT NULL,
   current_stage TEXT,
   started_at INTEGER,
@@ -29,6 +31,11 @@ CREATE TABLE IF NOT EXISTS match_players (
   joined_at INTEGER NOT NULL,
   PRIMARY KEY (match_id, user_id),
   FOREIGN KEY (match_id) REFERENCES matches(id)
+);
+
+CREATE TABLE IF NOT EXISTS chat_settings (
+  chat_id INTEGER PRIMARY KEY,
+  language TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS submissions (
@@ -66,6 +73,13 @@ function init() {
   db.pragma('foreign_keys = ON');
   db.exec(SCHEMA);
 
+  // Databases created before the language picker existed have no language
+  // column; add it in place so an existing deployment keeps its matches.
+  const matchColumns = db.prepare('PRAGMA table_info(matches)').all();
+  if (!matchColumns.some((column) => column.name === 'language')) {
+    db.exec('ALTER TABLE matches ADD COLUMN language TEXT');
+  }
+
   return db;
 }
 
@@ -75,10 +89,12 @@ function getDb() {
 
 /* ---------------------------------- matches --------------------------------- */
 
-function createMatch(caseId, groupChatId) {
+function createMatch(caseId, groupChatId, language) {
   const info = getDb()
-    .prepare('INSERT INTO matches (case_id, group_chat_id, status, current_stage) VALUES (?, ?, ?, NULL)')
-    .run(caseId, groupChatId, 'joining');
+    .prepare(
+      'INSERT INTO matches (case_id, group_chat_id, language, status, current_stage) VALUES (?, ?, ?, ?, NULL)'
+    )
+    .run(caseId, groupChatId, normalizeLang(language), 'joining');
   return info.lastInsertRowid;
 }
 
@@ -102,6 +118,7 @@ function getActiveMatch(groupChatId) {
 const MATCH_FIELDS = new Set([
   'case_id',
   'group_chat_id',
+  'language',
   'status',
   'current_stage',
   'started_at',
@@ -143,6 +160,25 @@ function cancelInterruptedMatches() {
     .prepare("UPDATE matches SET status = 'cancelled', current_stage = NULL WHERE status IN ('running', 'paused')")
     .run();
   return info.changes;
+}
+
+/* --------------------------------- settings --------------------------------- */
+
+/** The chat's chosen language, Persian until someone picks another one. */
+function getChatLanguage(chatId) {
+  const row = getDb()
+    .prepare('SELECT language FROM chat_settings WHERE chat_id = ?')
+    .get(chatId);
+  return normalizeLang(row ? row.language : DEFAULT_LANG);
+}
+
+function setChatLanguage(chatId, language) {
+  getDb()
+    .prepare(
+      `INSERT INTO chat_settings (chat_id, language) VALUES (?, ?)
+       ON CONFLICT (chat_id) DO UPDATE SET language = excluded.language`
+    )
+    .run(chatId, normalizeLang(language));
 }
 
 /* ---------------------------------- players --------------------------------- */
@@ -273,6 +309,8 @@ module.exports = {
   updateMatch,
   recentCaseIds,
   cancelInterruptedMatches,
+  getChatLanguage,
+  setChatLanguage,
   addPlayer,
   getPlayer,
   getPlayers,

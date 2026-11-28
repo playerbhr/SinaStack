@@ -5,11 +5,20 @@ const db = require('./db');
 const caseLoader = require('./caseLoader');
 const gameEngine = require('./gameEngine');
 const messages = require('./messages');
+const keyboards = require('./keyboards');
+const { t, normalizeLang } = require('./i18n');
 
 const VALID_STAGE_INPUTS = ['1', '2a', '2b', '3'];
 const PREVIOUS_STAGE = { '2a': '1', '2b': '2a', '3': '2b' };
 const RECENT_CASE_WINDOW_SECONDS = 24 * 60 * 60;
 const ACTIVE_MATCH_STATUSES = ['joining', 'running', 'paused'];
+
+/**
+ * Language pickers waiting for their Start tap, keyed by chat id. The choice
+ * only lives until the match is created; the language that actually matters is
+ * stored on the match row and in chat_settings.
+ */
+const pendingPickers = new Map();
 
 /**
  * The bot serves exactly one group (GROUP_CHAT_ID), and inside it every member
@@ -23,7 +32,13 @@ function isAdmin(ctx) {
   return ctx.chat.id === config.groupChatId;
 }
 
-function firstArg(ctx) {  const text = ctx.message && ctx.message.text ? ctx.message.text : '';
+/** The chat's language for admin replies (the match's own language is used in play). */
+function langOf(ctx) {
+  return db.getChatLanguage(ctx.chat.id);
+}
+
+function firstArg(ctx) {
+  const text = ctx.message && ctx.message.text ? ctx.message.text : '';
   const parts = text.trim().split(/\s+/);
   return parts.length > 1 ? parts[1] : '';
 }
@@ -78,14 +93,15 @@ function stageIsLocked(matchId, stageKey) {
  * locked and therefore revealed. Anything else is refused without touching
  * match state.
  */
-function resolveStageStart(groupChatId, input) {
+function resolveStageStart(groupChatId, input, language) {
+  const lang = normalizeLang(language || db.getChatLanguage(groupChatId));
   const stageKey = String(input || '').toLowerCase();
   if (!VALID_STAGE_INPUTS.includes(stageKey)) {
-    return { ok: false, message: messages.text.invalidStageTransition };
+    return { ok: false, message: t(lang, 'invalidStageTransition') };
   }
 
   const match = db.getActiveMatch(groupChatId);
-  if (!match) return { ok: false, message: messages.text.noActiveMatch };
+  if (!match) return { ok: false, message: t(lang, 'noActiveMatch') };
 
   if (stageKey === '1') {
     // Only a match that has not started yet: still joining, or running with no
@@ -95,11 +111,11 @@ function resolveStageStart(groupChatId, input) {
       (match.status === 'running' && match.current_stage === null);
 
     if (!freshStart) {
-      return { ok: false, message: messages.text.invalidStageTransition };
+      return { ok: false, message: t(lang, 'invalidStageTransition') };
     }
 
     if (db.countPlayers(match.id) < config.minPlayers) {
-      return { ok: false, message: messages.text.notEnoughPlayers(config.minPlayers) };
+      return { ok: false, message: t(lang, 'notEnoughPlayers', config.minPlayers) };
     }
 
     return { ok: true, match, stageKey };
@@ -115,7 +131,7 @@ function resolveStageStart(groupChatId, input) {
     return {
       ok: false,
       code: 'stage_not_revealed',
-      message: messages.text.stageNotRevealed(stageKey, previous),
+      message: t(lang, 'stageNotRevealed', stageKey, previous),
     };
   }
 
@@ -123,33 +139,88 @@ function resolveStageStart(groupChatId, input) {
 }
 
 function register(bot) {
+  // Every match starts with the language radio: the picker is posted first and
+  // nothing is created until ✅ Start is pressed.
   bot.command('newgame', async (ctx) => {
     if (!isAdmin(ctx)) return;
+    const lang = langOf(ctx);
 
     if (db.getActiveMatch(ctx.chat.id)) {
-      await ctx.reply(messages.text.matchAlreadyActive);
+      await ctx.reply(t(lang, 'matchAlreadyActive'));
       return;
     }
 
     const reference = firstArg(ctx);
-    let caseData;
-
-    if (reference) {
-      caseData = caseLoader.getCase(reference);
-      if (!caseData) {
-        await ctx.reply(messages.text.caseNotFound);
-        return;
-      }
-    } else {
-      caseData = pickRandomCase(ctx.chat.id);
-      if (!caseData) {
-        await ctx.reply(messages.text.caseNotFound);
-        return;
-      }
-      console.log(`Selected random case ${caseData.case_id}`);
+    if (reference && !caseLoader.getCase(reference)) {
+      await ctx.reply(t(lang, 'caseNotFound'));
+      return;
     }
 
-    await gameEngine.createMatch(ctx.chat.id, caseData);
+    pendingPickers.set(ctx.chat.id, { reference, lang });
+    await ctx.reply(messages.languagePicker(lang), {
+      parse_mode: 'MarkdownV2',
+      ...keyboards.languageKeyboard(lang),
+    });
+  });
+
+  // Radio row: the tapped language becomes the filled 🔘, the other one empties.
+  bot.action(/^lang:(fa|en)$/, async (ctx) => {
+    const fallback = langOf(ctx);
+    if (!isAdmin(ctx)) {
+      await ctx.answerCbQuery(t(fallback, 'adminOnly'));
+      return;
+    }
+
+    const { reference } = pendingPickers.get(ctx.chat.id) || {};
+    const lang = normalizeLang(ctx.match[1]);
+    pendingPickers.set(ctx.chat.id, { reference, lang });
+
+    await ctx.answerCbQuery(t(lang, 'languageSaved'));
+    try {
+      await ctx.editMessageReplyMarkup(keyboards.languageKeyboard(lang).reply_markup);
+    } catch (err) {
+      // An old picker message may be too old to edit; the choice is remembered.
+      console.warn(`[admin] language picker update failed: ${err.description || err.message}`);
+    }
+  });
+
+  // ✅ Start: create the match in the chosen language and remember the choice
+  // for this chat's next game.
+  bot.action(/^langgo$/, async (ctx) => {
+    const fallback = langOf(ctx);
+    if (!isAdmin(ctx)) {
+      await ctx.answerCbQuery(t(fallback, 'adminOnly'));
+      return;
+    }
+
+    const pending = pendingPickers.get(ctx.chat.id) || {};
+    const lang = normalizeLang(pending.lang || fallback);
+
+    if (db.getActiveMatch(ctx.chat.id)) {
+      await ctx.answerCbQuery(t(lang, 'matchAlreadyActive'));
+      return;
+    }
+
+    let caseData = pending.reference ? caseLoader.getCase(pending.reference) : null;
+    const random = !caseData;
+    if (!caseData) caseData = pickRandomCase(ctx.chat.id);
+    if (!caseData) {
+      await ctx.answerCbQuery(t(lang, 'caseNotFound'));
+      return;
+    }
+
+    pendingPickers.delete(ctx.chat.id);
+    db.setChatLanguage(ctx.chat.id, lang);
+    if (random) console.log(`Selected random case ${caseData.case_id} (lang: ${lang})`);
+
+    await ctx.answerCbQuery();
+    try {
+      await ctx.editMessageReplyMarkup({ inline_keyboard: [] });
+    } catch (err) {
+      console.warn(`[admin] could not clear the language picker: ${err.description || err.message}`);
+    }
+
+    await gameEngine.createMatch(ctx.chat.id, caseData, lang);
   });
 
   // Typed fallback: the stage buttons are the normal path.
@@ -166,8 +237,9 @@ function register(bot) {
   });
 
   bot.action(/^start:(\d+):(1|2a|2b|3)$/, async (ctx) => {
+    const lang = langOf(ctx);
     if (!isAdmin(ctx)) {
-      await ctx.answerCbQuery(messages.text.adminOnly);
+      await ctx.answerCbQuery(t(lang, 'adminOnly'));
       return;
     }
 
@@ -176,15 +248,15 @@ function register(bot) {
 
     const match = db.getMatch(matchId);
     if (!match) {
-      await ctx.answerCbQuery(messages.text.noActiveMatch);
+      await ctx.answerCbQuery(t(lang, 'noActiveMatch'));
       return;
     }
     if (ctx.chat && ctx.chat.id !== match.group_chat_id) {
-      await ctx.answerCbQuery(messages.text.noActiveMatch);
+      await ctx.answerCbQuery(t(lang, 'noActiveMatch'));
       return;
     }
 
-    const result = resolveStageStart(match.group_chat_id, stageKey);
+    const result = resolveStageStart(match.group_chat_id, stageKey, match.language);
     if (!result.ok) {
       if (result.code === 'stage_not_revealed') {
         // A guard rejection needs to stay readable, so it is posted as a reply
@@ -197,7 +269,7 @@ function register(bot) {
       return;
     }
     if (result.match.id !== matchId) {
-      await ctx.answerCbQuery(messages.text.invalidStageTransition);
+      await ctx.answerCbQuery(t(lang, 'invalidStageTransition'));
       return;
     }
 
@@ -208,8 +280,9 @@ function register(bot) {
   // The 🛑 button rides on the lobby post, every "stage started" post and
   // every stage reveal, so the admin never has to type /endgame mid-match.
   bot.action(/^endgame:(\d+)$/, async (ctx) => {
+    const lang = langOf(ctx);
     if (!isAdmin(ctx)) {
-      await ctx.answerCbQuery(messages.text.adminOnly);
+      await ctx.answerCbQuery(t(lang, 'adminOnly'));
       return;
     }
 
@@ -220,7 +293,7 @@ function register(bot) {
     // A match that already finished (stage 3 revealed) or was cancelled is not
     // ended again; the stale button is only stripped from the old message.
     if (!inThisChat || !ACTIVE_MATCH_STATUSES.includes(match.status)) {
-      await ctx.answerCbQuery(messages.text.noActiveMatch);
+      await ctx.answerCbQuery(t(lang, 'noActiveMatch'));
       await clearEndMatchKeyboard(ctx);
       return;
     }
@@ -228,79 +301,85 @@ function register(bot) {
     // endMatch() drops the timers itself and is a no-op on repeat calls, so a
     // second tap on another message posts no second cancellation.
     const ended = await gameEngine.endMatch(match.id);
-    await ctx.answerCbQuery(ended ? undefined : messages.text.noActiveMatch);
+    await ctx.answerCbQuery(ended ? undefined : t(lang, 'noActiveMatch'));
     await clearEndMatchKeyboard(ctx);
   });
 
   bot.command('pause', async (ctx) => {
     if (!isAdmin(ctx)) return;
+    const lang = langOf(ctx);
 
     const match = db.getActiveMatch(ctx.chat.id);
     if (!match) {
-      await ctx.reply(messages.text.noActiveMatch);
+      await ctx.reply(t(lang, 'noActiveMatch'));
       return;
     }
 
     if (!(await gameEngine.pauseMatch(match.id))) {
-      await ctx.reply(messages.text.nothingToPause);
+      await ctx.reply(t(lang, 'nothingToPause'));
       return;
     }
-    await gameEngine.sendGroup(ctx.chat.id, messages.text.paused);
+    await gameEngine.sendGroup(ctx.chat.id, t(lang, 'paused'));
   });
 
   bot.command('resume', async (ctx) => {
     if (!isAdmin(ctx)) return;
+    const lang = langOf(ctx);
 
     const match = db.getActiveMatch(ctx.chat.id);
     if (!match) {
-      await ctx.reply(messages.text.noActiveMatch);
+      await ctx.reply(t(lang, 'noActiveMatch'));
       return;
     }
 
     if (!(await gameEngine.resumeMatch(match.id))) {
-      await ctx.reply(messages.text.nothingToResume);
+      await ctx.reply(t(lang, 'nothingToResume'));
       return;
     }
-    await gameEngine.sendGroup(ctx.chat.id, messages.text.resumed);
+    await gameEngine.sendGroup(ctx.chat.id, t(lang, 'resumed'));
   });
 
   // Reaches the handler for every joinable/in-progress state (joining, running,
   // paused), because db.getActiveMatch() covers exactly those three.
   bot.command('endgame', async (ctx) => {
     if (!isAdmin(ctx)) return;
+    const lang = langOf(ctx);
 
     const match = db.getActiveMatch(ctx.chat.id);
     if (!match) {
-      await ctx.reply(messages.text.noActiveMatch);
+      await ctx.reply(t(lang, 'noActiveMatch'));
       return;
     }
 
     // endMatch() drops the timers itself and is a no-op on repeat calls.
     const ended = await gameEngine.endMatch(match.id);
-    if (!ended) await ctx.reply(messages.text.noActiveMatch);
+    if (!ended) await ctx.reply(t(lang, 'noActiveMatch'));
   });
 
   bot.command('leaderboard', async (ctx) => {
     if (!isAdmin(ctx)) return;
+    const lang = langOf(ctx);
 
     const match = db.getActiveMatch(ctx.chat.id);
     if (!match) {
-      await ctx.reply(messages.text.noActiveMatch);
+      await ctx.reply(t(lang, 'noActiveMatch'));
       return;
     }
 
+    const title = lang === 'fa' ? '🏆 جدول امتیازات فعلی' : '🏆 Current standings';
     await gameEngine.sendGroup(
       ctx.chat.id,
-      ['🏆 Current standings', '', messages.formatLeaderboard(db.standings(match.id))].join('\n')
+      [title, '', messages.formatLeaderboard(db.standings(match.id), lang)].join('\n')
     );
   });
 
   bot.command('status', async (ctx) => {
     if (!isAdmin(ctx)) return;
+    const lang = langOf(ctx);
 
     const match = db.getActiveMatch(ctx.chat.id);
     if (!match) {
-      await ctx.reply(messages.text.noActiveMatch);
+      await ctx.reply(t(lang, 'noActiveMatch'));
       return;
     }
 
@@ -314,15 +393,25 @@ function register(bot) {
 
     await gameEngine.sendGroup(
       ctx.chat.id,
-      messages.status({
-        status: match.status,
-        stage: match.current_stage || '—',
-        secondsRemaining: gameEngine.secondsRemaining(match.id) ?? 0,
-        submitted,
-        total: players.length,
-      })
+      messages.status(
+        {
+          status: match.status,
+          stage: match.current_stage || '—',
+          secondsRemaining: gameEngine.secondsRemaining(match.id) ?? 0,
+          submitted,
+          total: players.length,
+        },
+        normalizeLang(match.language)
+      )
     );
   });
 }
 
-module.exports = { register, isAdmin, pickRandomCase, resolveStageStart, stageIsLocked };
+module.exports = {
+  register,
+  isAdmin,
+  pickRandomCase,
+  resolveStageStart,
+  stageIsLocked,
+  pendingPickers,
+};

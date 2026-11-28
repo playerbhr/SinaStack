@@ -5,6 +5,7 @@ const db = require('./db');
 const caseLoader = require('./caseLoader');
 const messages = require('./messages');
 const keyboards = require('./keyboards');
+const { normalizeLang } = require('./i18n');
 
 const STAGE_SEQUENCE = ['1', '2a', '2b', '3'];
 
@@ -115,7 +116,11 @@ async function onInactivityTimeout(matchId) {
   db.updateMatch(matchId, { status: 'cancelled', current_stage: null, finished_at: nowSeconds() });
   await sendGroup(
     match.group_chat_id,
-    messages.matchExpired(match.case_id, Number(config.inactivityTimeoutMinutes)),
+    messages.matchExpired(
+      match.case_id,
+      Number(config.inactivityTimeoutMinutes),
+      normalizeLang(match.language)
+    ),
     { parse_mode: 'MarkdownV2' }
   );
 }
@@ -229,12 +234,13 @@ function scoreStage(caseData, stageKey, selectedIds) {
 
 /* -------------------------------- match flow -------------------------------- */
 
-async function createMatch(groupChatId, caseData) {
-  const matchId = db.createMatch(caseData.case_id, groupChatId);
+async function createMatch(groupChatId, caseData, language) {
+  const lang = normalizeLang(language);
+  const matchId = db.createMatch(caseData.case_id, groupChatId, lang);
   armInactivity(matchId);
-  await sendGroup(groupChatId, messages.matchCreated(caseData), {
+  await sendGroup(groupChatId, messages.matchCreated(caseData, lang), {
     parse_mode: 'MarkdownV2',
-    ...keyboards.matchLobbyKeyboard(matchId),
+    ...keyboards.matchLobbyKeyboard(matchId, lang),
   });
   return matchId;
 }
@@ -246,6 +252,7 @@ async function startStage(matchId, stageKey) {
   const caseData = caseLoader.getCase(match.case_id);
   const stage = caseLoader.getStage(caseData, stageKey);
   const seconds = config.stageDurationSeconds;
+  const lang = normalizeLang(match.language);
 
   clearMatchTimers(matchId);
   db.updateMatch(matchId, {
@@ -255,9 +262,9 @@ async function startStage(matchId, stageKey) {
   });
   armInactivity(matchId);
 
-  await sendGroup(match.group_chat_id, messages.stageStarted(stageKey, seconds), {
+  await sendGroup(match.group_chat_id, messages.stageStarted(stageKey, seconds, lang), {
     parse_mode: 'MarkdownV2',
-    ...keyboards.stageRunningKeyboard(matchId),
+    ...keyboards.stageRunningKeyboard(matchId, lang),
   });
 
   for (const player of db.getPlayers(matchId)) {
@@ -266,12 +273,12 @@ async function startStage(matchId, stageKey) {
 
     // The presentation is shown once, at stage 1; stage 3 opens with the
     // post-stabilisation update. Stages 2a/2b get the question only.
-    const preamble = stagePreamble(caseData, stageKey, stage);
+    const preamble = stagePreamble(caseData, stageKey, stage, lang);
     if (preamble) await sendDM(player.user_id, preamble, { parse_mode: 'MarkdownV2' });
 
     await sendDM(
       player.user_id,
-      messages.dmQuestion(stageKey, stage.question.prompt, stage.selection_limit),
+      messages.dmQuestion(stageKey, stage.question.prompt, stage.selection_limit, lang),
       {
         parse_mode: 'MarkdownV2',
         ...keyboards.optionsKeyboard(
@@ -279,7 +286,8 @@ async function startStage(matchId, stageKey) {
           stageKey,
           stage.question.options,
           selected,
-          player.user_id
+          player.user_id,
+          lang
         ),
       }
     );
@@ -328,6 +336,7 @@ async function finishStage(matchId, stageKey, reason) {
     const caseData = caseLoader.getCase(match.case_id);
     const stage = caseLoader.getStage(caseData, stageKey);
     const players = db.getPlayers(matchId);
+    const lang = normalizeLang(match.language);
 
     for (const player of players) {
       const submission = db.getSubmission(matchId, player.user_id, stageKey);
@@ -335,14 +344,14 @@ async function finishStage(matchId, stageKey, reason) {
       if (!submission) {
         db.lockSubmission(matchId, player.user_id, stageKey, []);
         if (reason === 'timeout') {
-          await sendDM(player.user_id, messages.stageLockedByTimer(stageKey), {
+          await sendDM(player.user_id, messages.stageLockedByTimer(stageKey, lang), {
             parse_mode: 'MarkdownV2',
           });
         }
       } else if (!submission.locked) {
         db.lockExistingSubmission(matchId, player.user_id, stageKey);
         if (reason === 'timeout') {
-          await sendDM(player.user_id, messages.stageLockedByTimer(stageKey), {
+          await sendDM(player.user_id, messages.stageLockedByTimer(stageKey, lang), {
             parse_mode: 'MarkdownV2',
           });
         }
@@ -360,7 +369,7 @@ async function finishStage(matchId, stageKey, reason) {
     if (stageKey === '3') {
       db.updateMatch(matchId, { status: 'finished', current_stage: null, finished_at: nowSeconds() });
       clearInactivity(matchId);
-      await sendGroup(match.group_chat_id, messages.finalReveal(caseData, standings), {
+      await sendGroup(match.group_chat_id, messages.finalReveal(caseData, standings, lang), {
         parse_mode: 'MarkdownV2',
       });
       return;
@@ -370,15 +379,18 @@ async function finishStage(matchId, stageKey, reason) {
 
     await sendGroup(
       match.group_chat_id,
-      messages.stageReveal({
-        stage: stageKey,
-        sharedResults: stageKey === '2b' ? stage.shared_results : null,
-        standings,
-        restGap: config.restGapSeconds,
-      }),
+      messages.stageReveal(
+        {
+          stage: stageKey,
+          sharedResults: stageKey === '2b' ? stage.shared_results : null,
+          standings,
+          restGap: config.restGapSeconds,
+        },
+        lang
+      ),
       {
         parse_mode: 'MarkdownV2',
-        ...keyboards.startStageKeyboard(matchId, nextStageKey),
+        ...keyboards.startStageKeyboard(matchId, nextStageKey, lang),
       }
     );
 
@@ -409,6 +421,7 @@ function toggleSelection(matchId, userId, stageKey, optionId) {
   const state = activeStageState(matchId, stageKey);
   if (!state.ok) return { ok: false, reason: state.reason };
 
+  const lang = normalizeLang(state.match.language);
   const player = db.getPlayer(matchId, userId);
   if (!player) return { ok: false, reason: 'not_player' };
 
@@ -435,7 +448,14 @@ function toggleSelection(matchId, userId, stageKey, optionId) {
     ok: true,
     ids,
     stage: state.stage,
-    keyboard: keyboards.optionsKeyboard(matchId, stageKey, state.stage.question.options, ids, userId),
+    keyboard: keyboards.optionsKeyboard(
+      matchId,
+      stageKey,
+      state.stage.question.options,
+      ids,
+      userId,
+      lang
+    ),
   };
 }
 
@@ -453,7 +473,9 @@ async function submitStage(matchId, userId, stageKey) {
   db.lockSubmission(matchId, userId, stageKey, ids);
   armInactivity(matchId);
 
-  await sendDM(userId, messages.submitConfirmed(stageKey), { parse_mode: 'MarkdownV2' });
+  await sendDM(userId, messages.submitConfirmed(stageKey, normalizeLang(state.match.language)), {
+    parse_mode: 'MarkdownV2',
+  });
 
   const players = db.getPlayers(matchId);
   const allLocked = players.every((candidate) => {
@@ -528,16 +550,16 @@ async function endMatch(matchId) {
   clearInactivity(matchId);
 
   db.updateMatch(matchId, { status: 'cancelled', current_stage: null, finished_at: nowSeconds() });
-  await sendGroup(match.group_chat_id, messages.matchEnded(match.case_id), {
+  await sendGroup(match.group_chat_id, messages.matchEnded(match.case_id, normalizeLang(match.language)), {
     parse_mode: 'MarkdownV2',
   });
   return match;
 }
 
 /** Stage 1 presentation, stage 3 clinical update, nothing for 2a/2b. */
-function stagePreamble(caseData, stageKey, stage) {
-  if (stageKey === '1') return messages.renderCasePresentation(caseData, stage);
-  if (stageKey === '3') return messages.renderClinicalUpdate(stage);
+function stagePreamble(caseData, stageKey, stage, lang) {
+  if (stageKey === '1') return messages.renderCasePresentation(caseData, stage, lang);
+  if (stageKey === '3') return messages.renderClinicalUpdate(stage, lang);
   return null;
 }
 
